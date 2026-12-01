@@ -16,7 +16,7 @@
 | `evals/suites/ops_assist.inquiry/schema/case.schema.json` | 用例 JSON Schema（draft-07），逐条校验结构 |
 | `docs/intents.md` | 8 类意图判定说明、多意图规则、安全加急与金额红线、6 个易错边界 |
 | `docs/distribution.md` | 分布统计表（由 `tools/stats.py` 现算生成，勿手改） |
-| `tools/` | 5 个脚本：`eval_lint`、`eval_pii_scan`、`check_money`、`eval_run`、`leak_check`、`stats`，外加规则与评分模块 |
+| `tools/` | 6 个脚本：`eval_lint`、`eval_pii_scan`、`check_money`、`eval_run`、`leak_check`、`net_scan`、`stats`，外加规则与评分模块 |
 | `tests/` | pytest 自测：结构、评分器、适配器、lint 反向对照、PII 反向对照、无答案泄漏取证 |
 | `samples/pii_control.txt` | PII 扫描的反向对照样本（故意植入格式合法的假数据，不参与正常用例） |
 | `reports/` | 评测报告（md + json）与两份反向对照报告 |
@@ -39,7 +39,8 @@ tools/
   eval_run.py        跑一遍并生成报告
   check_money.py     金额红线逐条核对
   leak_check.py      证明适配器拿不到金标（抹掉/篡改 expected 后逐字节比对）
-  stats.py           分布统计表
+  net_scan.py        出站 URL / base64 载荷 / 网络调用三张清单（附 config 模块存在性核查）
+  stats.py           分布统计表（三套计数口径同时输出）
 tests/
 docs/  samples/  reports/
 ```
@@ -58,11 +59,12 @@ python -m tools.eval_pii_scan
 python -m tools.check_money
 python -m tools.eval_run --adapter echo
 python -m tools.leak_check
+python -m tools.net_scan
 python -m tools.stats
 python -m pytest -q
 ```
 
-预期末行：除 pytest 为 `44 passed` 外，其余均为 `RESULT: OK`。各脚本的实际末行输出见 `docs/checks/`。
+预期末行：除 pytest 为 `48 passed` 外，其余均为 `RESULT: OK`。各脚本的实际末行输出见 `docs/checks/`。
 
 为什么确定性基线能 45/45（不是偷看答案）：适配器 `predict(payload)` 只收 `case["input"]`，签名里没有 `expected`；
 意图/紧急度/转交角色由 `tools/intent_rules.py` 的关键词规则从留言原文算出；回复草稿按类别模板拼装，模板本身覆盖 must 要点的写法。
@@ -79,6 +81,10 @@ python -m tools.eval_pii_scan --include samples/pii_control.txt
 
 三条都应当以 `RESULT: FAIL` 结束（退出码 1）：前者 45/45 全红，次者要点只拿到 45/175，
 后者扫出植入的假手机号、假身份证号、假邮箱与未登记企业名。
+
+网络与载荷取证（`tools/net_scan.py`）：扫全部交付文件，出站 URL 只有 JSON Schema 的 `$schema` 声明一条，
+base64 编解码调用 0 处，socket / requests / urllib.request 等网络调用 0 处，`tools/config.py` 不存在。
+反向对照：往 `docs/` 塞一句外联 URL 加一句 base64 解码，扫描器立刻 `RESULT: FAIL`（见 `tests/test_net_scan.py`）。
 
 ## 用例字段
 
@@ -106,8 +112,8 @@ python -m tools.eval_pii_scan --include samples/pii_control.txt
 ## 分布摘要
 
 - 45 条 = core 32 + multi_intent 5 + emotional_complaint 4 + chitchat 4；
-- core 桶里 8 类意图各 4 条；含多意图复用后：投诉 8、其他 8、报修 6、会议室预订 6、发票 5、
-  访客登记 4、活动咨询 4、续约咨询 4；
+- core 桶里 8 类意图各 4 条（合计 32）；全表按主意图计（含 13 条特殊用例）：投诉 8、其他 8、报修 6、
+  会议室预订 6、发票 5、访客登记 4、活动咨询 4、续约咨询 4（合计 45）；
 - `safety` 4 条（inq-001、inq-002、inq-033、inq-041），全部 `urgency=high`；
 - `invoice_or_refund` 9 条，全部带「不给出具体金额，转财务确认」红线。
 

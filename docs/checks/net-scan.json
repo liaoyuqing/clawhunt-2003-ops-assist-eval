@@ -1,0 +1,25 @@
+{
+  "check": "net-scan",
+  "command": "python -m tools.net_scan",
+  "cwd": ".",
+  "cwd_note": "repository root",
+  "python": "3.11.9",
+  "exit_code": 0,
+  "last_line": "RESULT: OK",
+  "stdout": [
+    "scan files=46 (scanner itself skipped: tools/net_scan.py)",
+    "authored_urls=1 (distinct 1)",
+    "URL  http://json-schema.org/draft-07/schema#  evals/suites/ops_assist.inquiry/schema/case.schema.json",
+    "recorded_log_urls=2 (distinct 2)",
+    "LOG  http://json-schema.org/draft-07/schema#  docs/checks/net-scan.json",
+    "LOG  https://docs.pytest.org/en/stable/how-to/capture-warnings.html  docs/checks/tests-pytest.json",
+    "url_not_in_allowlist=0",
+    "base64_calls=0",
+    "network_calls=0",
+    "forbidden_modules_present=none",
+    "verdict urls_ok=yes base64_clean=yes net_clean=yes no_config_module=yes",
+    "RESULT: OK"
+  ],
+  "stderr_tail": [],
+  "ran_at": "2026-12-01T11:13:13"
+}

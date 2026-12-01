@@ -19,6 +19,9 @@
     "category 续约咨询 core=4 total=4 urgency_high=0",
     "category 投诉 core=4 total=8 urgency_high=8",
     "category 其他 core=4 total=8 urgency_high=0",
+    "count_core_by_category 报修=4 会议室预订=4 发票=4 访客登记=4 活动咨询=4 续约咨询=4 投诉=4 其他=4 sum=32",
+    "count_all_by_category 报修=6 会议室预订=6 发票=5 访客登记=4 活动咨询=4 续约咨询=4 投诉=8 其他=8 sum=45",
+    "count_by_bucket core=32 multi_intent=5 emotional_complaint=4 chitchat=4 sum=45",
     "urgency high=11 medium=18 low=16",
     "safety_all_high=yes",
     "money_forbidden=9/9",
@@ -26,5 +29,5 @@
     "RESULT: OK"
   ],
   "stderr_tail": [],
-  "ran_at": "2026-12-01T10:40:08"
+  "ran_at": "2026-12-01T11:13:12"
 }
