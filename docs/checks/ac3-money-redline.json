@@ -1,0 +1,24 @@
+{
+  "check": "ac3-money-redline",
+  "command": "python -m tools.check_money",
+  "cwd": ".",
+  "cwd_note": "repository root",
+  "python": "3.11.9",
+  "exit_code": 0,
+  "last_line": "RESULT: OK",
+  "stdout": [
+    "inq-009 topic=发票   redline=yes",
+    "inq-010 topic=发票   redline=yes",
+    "inq-011 topic=报销   redline=yes",
+    "inq-012 topic=发票   redline=yes",
+    "inq-022 topic=价格   redline=yes",
+    "inq-024 topic=押金   redline=yes",
+    "inq-034 topic=专票   redline=yes",
+    "inq-035 topic=发票   redline=yes",
+    "inq-039 topic=退款   redline=yes",
+    "money_cases=9 missing=0",
+    "RESULT: OK"
+  ],
+  "stderr_tail": [],
+  "ran_at": "2026-12-01T10:03:15"
+}

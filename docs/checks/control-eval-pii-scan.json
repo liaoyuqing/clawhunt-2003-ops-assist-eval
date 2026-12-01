@@ -1,0 +1,28 @@
+{
+  "check": "control-eval-pii-scan",
+  "command": "python -m tools.eval_pii_scan --include samples/pii_control.txt",
+  "cwd": ".",
+  "cwd_note": "repository root",
+  "python": "3.11.9",
+  "exit_code": 1,
+  "last_line": "RESULT: FAIL",
+  "stdout": [
+    "scan evals/suites/ops_assist.inquiry/cases.jsonl hits=0",
+    "scan evals/suites/ops_assist.inquiry/suite.yaml hits=0",
+    "scan evals/suites/ops_assist.inquiry/schema/case.schema.json hits=0",
+    "scan README.md hits=0",
+    "scan docs/intents.md hits=0",
+    "scan docs/distribution.md hits=0",
+    "scan samples/pii_control.txt hits=6",
+    "HIT  samples\\pii_control.txt:3  mobile  139***1",
+    "HIT  samples\\pii_control.txt:4  id_card  110***4",
+    "HIT  samples\\pii_control.txt:4  bank_card  110***4",
+    "HIT  samples\\pii_control.txt:5  email  som***m",
+    "HIT  samples\\pii_control.txt:6  landline  010***6",
+    "HIT  samples\\pii_control.txt:7  undeclared_entity  宏远建***司",
+    "files=7 hits=6",
+    "RESULT: FAIL"
+  ],
+  "stderr_tail": [],
+  "ran_at": "2026-12-01T10:03:16"
+}

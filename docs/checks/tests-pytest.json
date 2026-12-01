@@ -1,0 +1,15 @@
+{
+  "check": "tests-pytest",
+  "command": "python -m pytest -q",
+  "cwd": ".",
+  "cwd_note": "repository root",
+  "python": "3.11.9",
+  "exit_code": 0,
+  "last_line": "33 passed in 0.72s",
+  "stdout": [
+    ".................................                                        [100%]",
+    "33 passed in 0.72s"
+  ],
+  "stderr_tail": [],
+  "ran_at": "2026-12-01T10:03:18"
+}

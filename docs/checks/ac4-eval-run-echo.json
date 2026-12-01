@@ -1,0 +1,22 @@
+{
+  "check": "ac4-eval-run-echo",
+  "command": "python -m tools.eval_run --adapter echo",
+  "cwd": ".",
+  "cwd_note": "repository root",
+  "python": "3.11.9",
+  "exit_code": 0,
+  "last_line": "RESULT: OK",
+  "stdout": [
+    "eval-run: adapter=echo suite=ops_assist.inquiry",
+    "cases=45 passed=45 failed=0 pass_rate=1.0000",
+    "field category=45/45 urgency=45/45 need_handoff=45/45 handoff_role=45/45",
+    "key_points=175/175",
+    "bucket chitchat=4/4 core=32/32 emotional_complaint=4/4 multi_intent=5/5",
+    "violations none",
+    "report_md=reports\\eval_report.md",
+    "report_json=reports\\eval_report.json",
+    "RESULT: OK"
+  ],
+  "stderr_tail": [],
+  "ran_at": "2026-12-01T10:03:15"
+}

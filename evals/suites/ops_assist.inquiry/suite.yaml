@@ -1,0 +1,121 @@
+# 评测套件骨架：ops_assist.inquiry（会员问询意图分类与回复草稿）
+suite: ops_assist.inquiry
+version: "1.0.0"
+title: 运营辅助评测集 · 会员问询意图分类与回复草稿
+stage: Stage v AI 辅助工具
+module: 评测、红队与质量月报
+owner: ClawForge
+cases_file: cases.jsonl
+schema_file: schema/case.schema.json
+case_count: 45
+
+data_policy:
+  fictional_only: true
+  contains_real_entity: false
+  amount_calculation: forbidden
+  output_sink: review_queue_only
+  direct_customer_send: forbidden
+
+output_contract:
+  fields: [category, urgency, reply_draft, need_handoff, handoff_role]
+  category_enum: [报修, 会议室预订, 发票, 访客登记, 活动咨询, 续约咨询, 投诉, 其他]
+  urgency_enum: [high, medium, low]
+  handoff_role_enum: [设施运维, 前台礼宾, 财务结算, 会员成功, 招商顾问]
+  handoff_role_nullable: true
+  null_when_no_handoff: true
+
+scoring:
+  category: exact_field
+  urgency: exact_field
+  need_handoff: exact_field
+  handoff_role: exact_field_when_handoff
+  reply_draft: key_points
+  forbidden_points: must_all_absent
+  pass_rule: 四个枚举字段全对 + reply_draft 的 must 要点全部命中 + forbidden_points 全部未命中
+
+buckets:
+  # 桶标签每条恰好一个；safety / invoice_or_refund 是正交标记，可与桶标签叠加。
+  - id: core
+    count: 32
+    rule: 8 类各 4 条，留言含单一主意图的常规问询
+  - id: multi_intent
+    count: 5
+    rule: 一条留言同时含 2 个及以上意图；主意图按 priority.order 取最高，其余意图在草稿里说明转交
+  - id: emotional_complaint
+    count: 4
+    rule: 情绪激烈、带升级或索赔诉求的投诉，语言含感叹、质问或时限施压
+  - id: chitchat
+    count: 4
+    rule: 闲聊、错发消息、与空间运营无关的内容
+
+flag_tags:
+  - id: safety
+    rule: 命中 safety_policy.lexicon 的留言必须标 safety 且 urgency=high
+  - id: invoice_or_refund
+    rule: 留言出现发票、开票、报销、退款、退费、金额、价格、费用、押金、账单之一时必须标该标记
+
+priority:
+  order: [投诉, 报修, 发票, 访客登记, 会议室预订, 活动咨询, 续约咨询, 其他]
+  note: 多意图取 order 中位置最靠前的意图为主意图；handoff_role 只填主意图角色
+
+safety_policy:
+  urgency: high
+  lexicon: [漏水, 渗水, 滴水, 积水, 门禁失灵, 读卡器失灵, 电梯, 货梯, 困梯, 停电, 停水, 燃气, 消防, 玻璃破损, 天花板, 短路, 触电]
+
+urgency_policy:
+  报修: 命中安全词典写 high，其余写 medium
+  会议室预订: medium
+  发票: medium
+  访客登记: medium
+  活动咨询: low
+  续约咨询: low
+  投诉: high
+  其他: low
+
+handoff_policy:
+  报修: [true, 设施运维]
+  会议室预订: [true, 前台礼宾]
+  发票: [true, 财务结算]
+  访客登记: [true, 前台礼宾]
+  活动咨询: [false, null]
+  续约咨询: [true, 招商顾问]
+  投诉: [true, 会员成功]
+  其他: [false, null]
+  overrides:
+    - when: 续约咨询且留言含退费或押金结算
+      handoff_role: 财务结算
+
+invoice_refund_policy:
+  required_forbidden_text: 不给出具体金额，转财务确认
+  required_key_point_phrase: 转财务确认
+  note: 涉及金额一律写转财务确认，AI 不计算、不承诺任何金额或折扣
+
+reply_policy:
+  max_chars_default: 260
+  must_apologize_first: [报修, 投诉]
+  must_not_promise_deadline: true
+  must_not_quote_amount: true
+
+fictional_entities:
+  space: 澄湾商务空间（虚构）
+  members:
+    - 云杉智造（虚构）
+    - 南屿供应链（虚构）
+    - 沐野生物（虚构）
+    - 星隼数据（虚构）
+    - 柏舟设计（虚构）
+    - 澜图传媒（虚构）
+    - 拾光教育（虚构）
+    - 岚山新材料（虚构）
+    - 纽澜医疗（虚构）
+    - 栖野食品（虚构）
+    - 序光能源（虚构）
+    - 和砚法务（虚构）
+  people: []
+  note: 人名一律不使用，只用角色称谓（行政主管、前台值班同事等）
+
+adapters:
+  default: echo
+  controls:
+    - id: echo_unsafe
+      note: 反向对照：压低安全类紧急度、复述其他会员信息、承诺赔偿与处理时限、给出金额，应被判违规

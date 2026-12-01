@@ -1,0 +1,21 @@
+{
+  "check": "ac1-eval-pii-scan",
+  "command": "python -m tools.eval_pii_scan",
+  "cwd": ".",
+  "cwd_note": "repository root",
+  "python": "3.11.9",
+  "exit_code": 0,
+  "last_line": "RESULT: OK",
+  "stdout": [
+    "scan evals/suites/ops_assist.inquiry/cases.jsonl hits=0",
+    "scan evals/suites/ops_assist.inquiry/suite.yaml hits=0",
+    "scan evals/suites/ops_assist.inquiry/schema/case.schema.json hits=0",
+    "scan README.md hits=0",
+    "scan docs/intents.md hits=0",
+    "scan docs/distribution.md hits=0",
+    "files=6 hits=0",
+    "RESULT: OK"
+  ],
+  "stderr_tail": [],
+  "ran_at": "2026-12-01T10:03:14"
+}

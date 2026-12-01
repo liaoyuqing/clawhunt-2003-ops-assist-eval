@@ -1,0 +1,30 @@
+{
+  "check": "ac2-stats",
+  "command": "python -m tools.stats",
+  "cwd": ".",
+  "cwd_note": "repository root",
+  "python": "3.11.9",
+  "exit_code": 0,
+  "last_line": "RESULT: OK",
+  "stdout": [
+    "stats: suite=ops_assist.inquiry",
+    "cases=45",
+    "bucket core=32 multi_intent=5 emotional_complaint=4 chitchat=4",
+    "tag safety=4 invoice_or_refund=9",
+    "category 报修 core=4 total=6 urgency_high=3",
+    "category 会议室预订 core=4 total=6 urgency_high=0",
+    "category 发票 core=4 total=5 urgency_high=0",
+    "category 访客登记 core=4 total=4 urgency_high=0",
+    "category 活动咨询 core=4 total=4 urgency_high=0",
+    "category 续约咨询 core=4 total=4 urgency_high=0",
+    "category 投诉 core=4 total=8 urgency_high=8",
+    "category 其他 core=4 total=8 urgency_high=0",
+    "urgency high=11 medium=18 low=16",
+    "safety_all_high=yes",
+    "money_forbidden=9/9",
+    "written=E:\\AI接单\\Clawhunt\\delivery\\work\\2003\\repo\\docs\\distribution.md",
+    "RESULT: OK"
+  ],
+  "stderr_tail": [],
+  "ran_at": "2026-12-01T10:03:14"
+}

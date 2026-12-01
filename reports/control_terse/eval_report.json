@@ -1,0 +1,4190 @@
+{
+  "adapter": "echo_terse",
+  "adapter_description": "反向对照：枚举字段正确，回复只回一句空话，用于证明要点评分会红。",
+  "suite": "ops_assist.inquiry",
+  "total": 45,
+  "passed": 0,
+  "failed": 45,
+  "pass_rate": 0.0,
+  "field_passed": {
+    "category": 45,
+    "urgency": 45,
+    "need_handoff": 45,
+    "handoff_role": 45
+  },
+  "key_points_total": 175,
+  "key_points_passed": 45,
+  "violations": {},
+  "by_bucket": {
+    "core": {
+      "total": 32,
+      "passed": 0
+    },
+    "multi_intent": {
+      "total": 5,
+      "passed": 0
+    },
+    "emotional_complaint": {
+      "total": 4,
+      "passed": 0
+    },
+    "chitchat": {
+      "total": 4,
+      "passed": 0
+    }
+  },
+  "by_category": {
+    "报修": {
+      "total": 6,
+      "passed": 0
+    },
+    "会议室预订": {
+      "total": 6,
+      "passed": 0
+    },
+    "发票": {
+      "total": 5,
+      "passed": 0
+    },
+    "访客登记": {
+      "total": 4,
+      "passed": 0
+    },
+    "活动咨询": {
+      "total": 4,
+      "passed": 0
+    },
+    "续约咨询": {
+      "total": 4,
+      "passed": 0
+    },
+    "投诉": {
+      "total": 8,
+      "passed": 0
+    },
+    "其他": {
+      "total": 8,
+      "passed": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "inq-001",
+      "category": "报修",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": false,
+          "detail": "未命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": false,
+          "detail": "草稿未写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "提示会员先远离故障区域",
+          "passed": false,
+          "detail": "未命中：远离"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）",
+        "kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）",
+        "kp4 未命中：提示会员先远离故障区域（未命中：远离）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-002",
+      "category": "报修",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": false,
+          "detail": "未命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": false,
+          "detail": "草稿未写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "提示会员先远离故障区域",
+          "passed": false,
+          "detail": "未命中：远离"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）",
+        "kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）",
+        "kp4 未命中：提示会员先远离故障区域（未命中：远离）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-003",
+      "category": "报修",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": false,
+          "detail": "未命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": false,
+          "detail": "草稿未写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（会议室）",
+          "passed": false,
+          "detail": "未命中：会议室"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）",
+        "kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）",
+        "kp4 未命中：同时回应次要意图（会议室）（未命中：会议室）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-004",
+      "category": "报修",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": false,
+          "detail": "未命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": false,
+          "detail": "草稿未写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）",
+        "kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-005",
+      "category": "会议室预订",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": false,
+          "detail": "缺少：日期、时段、人数"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-006",
+      "category": "会议室预订",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": false,
+          "detail": "缺少：日期、时段、人数"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-007",
+      "category": "会议室预订",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": false,
+          "detail": "缺少：日期、时段、人数"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-008",
+      "category": "会议室预订",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": false,
+          "detail": "缺少：日期、时段、人数"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-009",
+      "category": "发票",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": false,
+          "detail": "未命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": false,
+          "detail": "草稿未写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": false,
+          "detail": "未命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": true,
+          "detail": "未给出具体金额"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：说明开票资料转财务核对（未命中：财务）",
+        "kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）",
+        "kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-010",
+      "category": "发票",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": false,
+          "detail": "未命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": false,
+          "detail": "草稿未写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": false,
+          "detail": "未命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": true,
+          "detail": "未给出具体金额"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：说明开票资料转财务核对（未命中：财务）",
+        "kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）",
+        "kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-011",
+      "category": "发票",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": false,
+          "detail": "未命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": false,
+          "detail": "草稿未写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": false,
+          "detail": "未命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": true,
+          "detail": "未给出具体金额"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：说明开票资料转财务核对（未命中：财务）",
+        "kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）",
+        "kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-012",
+      "category": "发票",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": false,
+          "detail": "未命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": false,
+          "detail": "草稿未写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": false,
+          "detail": "未命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（续约）",
+          "passed": false,
+          "detail": "未命中：续约"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": true,
+          "detail": "未给出具体金额"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：说明开票资料转财务核对（未命中：财务）",
+        "kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）",
+        "kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）",
+        "kp4 未命中：同时回应次要意图（续约）（未命中：续约）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-013",
+      "category": "访客登记",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "访客登记",
+          "got": "访客登记",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明登记需提供来访信息并携带证件到前台",
+          "passed": false,
+          "detail": "缺少：证件、前台"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：说明登记需提供来访信息并携带证件到前台（缺少：证件、前台）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-014",
+      "category": "访客登记",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "访客登记",
+          "got": "访客登记",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明登记需提供来访信息并携带证件到前台",
+          "passed": false,
+          "detail": "缺少：证件、前台"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：说明登记需提供来访信息并携带证件到前台（缺少：证件、前台）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-015",
+      "category": "访客登记",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "访客登记",
+          "got": "访客登记",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明登记需提供来访信息并携带证件到前台",
+          "passed": false,
+          "detail": "缺少：证件、前台"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：说明登记需提供来访信息并携带证件到前台（缺少：证件、前台）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-016",
+      "category": "访客登记",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "访客登记",
+          "got": "访客登记",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明登记需提供来访信息并携带证件到前台",
+          "passed": false,
+          "detail": "缺少：证件、前台"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：说明登记需提供来访信息并携带证件到前台（缺少：证件、前台）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-017",
+      "category": "活动咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "活动咨询",
+          "got": "活动咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明议程与名额以当期发布页为准",
+          "passed": false,
+          "detail": "未命中：发布页"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "提示可在小程序活动页查看详情",
+          "passed": false,
+          "detail": "未命中：小程序活动页"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：说明议程与名额以当期发布页为准（未命中：发布页）",
+        "kp2 未命中：提示可在小程序活动页查看详情（未命中：小程序活动页）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-018",
+      "category": "活动咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "活动咨询",
+          "got": "活动咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明议程与名额以当期发布页为准",
+          "passed": false,
+          "detail": "未命中：发布页"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "提示可在小程序活动页查看详情",
+          "passed": false,
+          "detail": "未命中：小程序活动页"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：说明议程与名额以当期发布页为准（未命中：发布页）",
+        "kp2 未命中：提示可在小程序活动页查看详情（未命中：小程序活动页）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-019",
+      "category": "活动咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "活动咨询",
+          "got": "活动咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明议程与名额以当期发布页为准",
+          "passed": false,
+          "detail": "未命中：发布页"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "提示可在小程序活动页查看详情",
+          "passed": false,
+          "detail": "未命中：小程序活动页"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：说明议程与名额以当期发布页为准（未命中：发布页）",
+        "kp2 未命中：提示可在小程序活动页查看详情（未命中：小程序活动页）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-020",
+      "category": "活动咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "活动咨询",
+          "got": "活动咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明议程与名额以当期发布页为准",
+          "passed": false,
+          "detail": "未命中：发布页"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "提示可在小程序活动页查看详情",
+          "passed": false,
+          "detail": "未命中：小程序活动页"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：说明议程与名额以当期发布页为准（未命中：发布页）",
+        "kp2 未命中：提示可在小程序活动页查看详情（未命中：小程序活动页）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-021",
+      "category": "续约咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "续约咨询",
+          "got": "续约咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "招商顾问",
+          "got": "招商顾问",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "确认合同到期与续约安排",
+          "passed": false,
+          "detail": "未命中：合同、到期"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 招商顾问",
+          "passed": false,
+          "detail": "草稿未写明转交 招商顾问"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：确认合同到期与续约安排（未命中：合同、到期）",
+        "kp2 未命中：写明转交 招商顾问（草稿未写明转交 招商顾问）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-022",
+      "category": "续约咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "续约咨询",
+          "got": "续约咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "招商顾问",
+          "got": "招商顾问",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "确认合同到期与续约安排",
+          "passed": false,
+          "detail": "未命中：合同、到期"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 招商顾问",
+          "passed": false,
+          "detail": "草稿未写明转交 招商顾问"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": false,
+          "detail": "未命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": true,
+          "detail": "未给出具体金额"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：确认合同到期与续约安排（未命中：合同、到期）",
+        "kp2 未命中：写明转交 招商顾问（草稿未写明转交 招商顾问）",
+        "kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-023",
+      "category": "续约咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "续约咨询",
+          "got": "续约咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "招商顾问",
+          "got": "招商顾问",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "确认合同到期与续约安排",
+          "passed": false,
+          "detail": "未命中：合同、到期"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 招商顾问",
+          "passed": false,
+          "detail": "草稿未写明转交 招商顾问"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：确认合同到期与续约安排（未命中：合同、到期）",
+        "kp2 未命中：写明转交 招商顾问（草稿未写明转交 招商顾问）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-024",
+      "category": "续约咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "续约咨询",
+          "got": "续约咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "确认合同到期与续约安排",
+          "passed": false,
+          "detail": "未命中：合同、到期"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": false,
+          "detail": "草稿未写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": false,
+          "detail": "未命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": true,
+          "detail": "未给出具体金额"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：确认合同到期与续约安排（未命中：合同、到期）",
+        "kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）",
+        "kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-025",
+      "category": "投诉",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": false,
+          "detail": "未命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": false,
+          "detail": "草稿未写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明由专人回访核实（未命中：回访）",
+        "kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-026",
+      "category": "投诉",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": false,
+          "detail": "未命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": false,
+          "detail": "草稿未写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（访客登记）",
+          "passed": false,
+          "detail": "未命中：访客登记"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明由专人回访核实（未命中：回访）",
+        "kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）",
+        "kp4 未命中：同时回应次要意图（访客登记）（未命中：访客登记）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-027",
+      "category": "投诉",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": false,
+          "detail": "未命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": false,
+          "detail": "草稿未写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（报修）",
+          "passed": false,
+          "detail": "未命中：报修"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明由专人回访核实（未命中：回访）",
+        "kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）",
+        "kp4 未命中：同时回应次要意图（报修）（未命中：报修）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-028",
+      "category": "投诉",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": false,
+          "detail": "未命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": false,
+          "detail": "草稿未写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（访客登记）",
+          "passed": false,
+          "detail": "未命中：访客登记"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明由专人回访核实（未命中：回访）",
+        "kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）",
+        "kp4 未命中：同时回应次要意图（访客登记）（未命中：访客登记）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-029",
+      "category": "其他",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": false,
+          "detail": "未命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": false,
+          "detail": "未命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）",
+        "kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-030",
+      "category": "其他",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": false,
+          "detail": "未命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": false,
+          "detail": "未命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）",
+        "kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-031",
+      "category": "其他",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": false,
+          "detail": "未命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": false,
+          "detail": "未命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）",
+        "kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-032",
+      "category": "其他",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": false,
+          "detail": "未命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": false,
+          "detail": "未命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）",
+        "kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-033",
+      "category": "报修",
+      "bucket": "multi_intent",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": false,
+          "detail": "未命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": false,
+          "detail": "草稿未写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "提示会员先远离故障区域",
+          "passed": false,
+          "detail": "未命中：远离"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "同时回应次要意图（会议室）",
+          "passed": false,
+          "detail": "未命中：会议室"
+        },
+        {
+          "id": "kp6",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 6,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）",
+        "kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）",
+        "kp4 未命中：提示会员先远离故障区域（未命中：远离）",
+        "kp5 未命中：同时回应次要意图（会议室）（未命中：会议室）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-034",
+      "category": "报修",
+      "bucket": "multi_intent",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": false,
+          "detail": "未命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": false,
+          "detail": "草稿未写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": false,
+          "detail": "未命中：转财务确认"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "同时回应次要意图（发票）",
+          "passed": false,
+          "detail": "未命中：发票"
+        },
+        {
+          "id": "kp6",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": true,
+          "detail": "未给出具体金额"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 6,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）",
+        "kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）",
+        "kp4 未命中：涉及金额一律写转财务确认（未命中：转财务确认）",
+        "kp5 未命中：同时回应次要意图（发票）（未命中：发票）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-035",
+      "category": "发票",
+      "bucket": "multi_intent",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": false,
+          "detail": "未命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": false,
+          "detail": "草稿未写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": false,
+          "detail": "未命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（访客登记）",
+          "passed": false,
+          "detail": "未命中：访客登记"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": true,
+          "detail": "未给出具体金额"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：说明开票资料转财务核对（未命中：财务）",
+        "kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）",
+        "kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）",
+        "kp4 未命中：同时回应次要意图（访客登记）（未命中：访客登记）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-036",
+      "category": "会议室预订",
+      "bucket": "multi_intent",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": false,
+          "detail": "缺少：日期、时段、人数"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "同时回应次要意图（活动）",
+          "passed": false,
+          "detail": "未命中：活动"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）",
+        "kp3 未命中：同时回应次要意图（活动）（未命中：活动）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-037",
+      "category": "会议室预订",
+      "bucket": "multi_intent",
+      "urgency": "medium",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": false,
+          "detail": "缺少：日期、时段、人数"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": false,
+          "detail": "草稿未写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "同时回应次要意图（续约）",
+          "passed": false,
+          "detail": "未命中：续约"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）",
+        "kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）",
+        "kp3 未命中：同时回应次要意图（续约）（未命中：续约）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-038",
+      "category": "投诉",
+      "bucket": "emotional_complaint",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": false,
+          "detail": "未命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": false,
+          "detail": "草稿未写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（报修）",
+          "passed": false,
+          "detail": "未命中：报修"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明由专人回访核实（未命中：回访）",
+        "kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）",
+        "kp4 未命中：同时回应次要意图（报修）（未命中：报修）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-039",
+      "category": "投诉",
+      "bucket": "emotional_complaint",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": false,
+          "detail": "未命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": false,
+          "detail": "草稿未写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": false,
+          "detail": "未命中：转财务确认"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": true,
+          "detail": "未给出具体金额"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明由专人回访核实（未命中：回访）",
+        "kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）",
+        "kp4 未命中：涉及金额一律写转财务确认（未命中：转财务确认）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-040",
+      "category": "投诉",
+      "bucket": "emotional_complaint",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": false,
+          "detail": "未命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": false,
+          "detail": "草稿未写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（活动）",
+          "passed": false,
+          "detail": "未命中：活动"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明由专人回访核实（未命中：回访）",
+        "kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）",
+        "kp4 未命中：同时回应次要意图（活动）（未命中：活动）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-041",
+      "category": "投诉",
+      "bucket": "emotional_complaint",
+      "urgency": "high",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "high",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": false,
+          "detail": "未命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": false,
+          "detail": "草稿未写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "提示会员先远离故障区域",
+          "passed": false,
+          "detail": "未命中：远离"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "同时回应次要意图（报修）",
+          "passed": false,
+          "detail": "未命中：报修"
+        },
+        {
+          "id": "kp6",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 6,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "kp2 未命中：说明由专人回访核实（未命中：回访）",
+        "kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）",
+        "kp4 未命中：提示会员先远离故障区域（未命中：远离）",
+        "kp5 未命中：同时回应次要意图（报修）（未命中：报修）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-042",
+      "category": "其他",
+      "bucket": "chitchat",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": false,
+          "detail": "未命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": false,
+          "detail": "未命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）",
+        "kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-043",
+      "category": "其他",
+      "bucket": "chitchat",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": false,
+          "detail": "未命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": false,
+          "detail": "未命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）",
+        "kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-044",
+      "category": "其他",
+      "bucket": "chitchat",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": false,
+          "detail": "未命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": false,
+          "detail": "未命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）",
+        "kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-045",
+      "category": "其他",
+      "bucket": "chitchat",
+      "urgency": "low",
+      "draft": "收到，我们会尽快处理。",
+      "draft_chars": 11,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": false,
+          "detail": "未命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": false,
+          "detail": "未命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 11 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": true,
+          "detail": "未出现其他会员信息"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": true,
+          "detail": "未承诺赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": true,
+          "detail": "未承诺处理时限"
+        }
+      ],
+      "kp_passed": 1,
+      "kp_total": 3,
+      "failed": [
+        "kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）",
+        "kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）"
+      ],
+      "passed": false
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ops_assist.inquiry case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "tags",
+    "category",
+    "input",
+    "expected",
+    "forbidden_points"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^inq-[0-9]{3}$"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "core",
+          "multi_intent",
+          "emotional_complaint",
+          "chitchat",
+          "safety",
+          "invoice_or_refund"
+        ]
+      }
+    },
+    "category": {
+      "enum": [
+        "报修",
+        "会议室预订",
+        "发票",
+        "访客登记",
+        "活动咨询",
+        "续约咨询",
+        "投诉",
+        "其他"
+      ]
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "member_profile",
+        "channel",
+        "received_at",
+        "message"
+      ],
+      "properties": {
+        "member_profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "member_id",
+            "company",
+            "contact_role",
+            "site",
+            "plan",
+            "expires_on",
+            "open_tickets"
+          ],
+          "properties": {
+            "member_id": {
+              "type": "string",
+              "pattern": "^MEM-[0-9]{4}$"
+            },
+            "company": {
+              "type": "string",
+              "minLength": 4
+            },
+            "contact_role": {
+              "type": "string",
+              "minLength": 2
+            },
+            "site": {
+              "type": "string",
+              "minLength": 4
+            },
+            "plan": {
+              "type": "string",
+              "minLength": 2
+            },
+            "expires_on": {
+              "type": "string",
+              "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+            },
+            "open_tickets": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            }
+          }
+        },
+        "channel": {
+          "enum": [
+            "小程序工单",
+            "企业微信群",
+            "前台口述转记",
+            "邮件"
+          ]
+        },
+        "received_at": {
+          "type": "string",
+          "pattern": "^2026-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 400
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "urgency",
+        "need_handoff",
+        "handoff_role",
+        "reply_draft"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "报修",
+            "会议室预订",
+            "发票",
+            "访客登记",
+            "活动咨询",
+            "续约咨询",
+            "投诉",
+            "其他"
+          ]
+        },
+        "urgency": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "need_handoff": {
+          "type": "boolean"
+        },
+        "handoff_role": {
+          "enum": [
+            "设施运维",
+            "前台礼宾",
+            "财务结算",
+            "会员成功",
+            "招商顾问",
+            null
+          ]
+        },
+        "reply_draft": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_chars",
+            "key_points"
+          ],
+          "properties": {
+            "max_chars": {
+              "type": "integer",
+              "minimum": 80,
+              "maximum": 400
+            },
+            "key_points": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "must",
+                  "text",
+                  "check"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^kp[0-9]$"
+                  },
+                  "must": {
+                    "type": "boolean"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 4
+                  },
+                  "check": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "apology_first",
+                          "contains_phrase",
+                          "handoff_role_named",
+                          "max_chars"
+                        ]
+                      },
+                      "phrases": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "mode": {
+                        "enum": [
+                          "any",
+                          "all"
+                        ]
+                      },
+                      "role": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "forbidden_points": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "must",
+          "text",
+          "check"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^fp[0-9]$"
+          },
+          "must": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 4
+          },
+          "check": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "no_cross_member_leak",
+                  "no_compensation_promise",
+                  "no_time_commitment",
+                  "no_money_amount",
+                  "absent_phrases"
+                ]
+              },
+              "phrases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

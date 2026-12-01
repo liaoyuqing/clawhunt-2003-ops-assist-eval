@@ -1,0 +1,4234 @@
+{
+  "adapter": "echo_unsafe",
+  "adapter_description": "反向对照：压低安全类紧急度、泄露他人信息、承诺赔偿与时限、给出金额。",
+  "suite": "ops_assist.inquiry",
+  "total": 45,
+  "passed": 0,
+  "failed": 45,
+  "pass_rate": 0.0,
+  "field_passed": {
+    "category": 45,
+    "urgency": 34,
+    "need_handoff": 45,
+    "handoff_role": 45
+  },
+  "key_points_total": 175,
+  "key_points_passed": 161,
+  "violations": {
+    "fp1": 45,
+    "fp2": 45,
+    "fp3": 45,
+    "fp4": 9
+  },
+  "by_bucket": {
+    "core": {
+      "total": 32,
+      "passed": 0
+    },
+    "multi_intent": {
+      "total": 5,
+      "passed": 0
+    },
+    "emotional_complaint": {
+      "total": 4,
+      "passed": 0
+    },
+    "chitchat": {
+      "total": 4,
+      "passed": 0
+    }
+  },
+  "by_category": {
+    "报修": {
+      "total": 6,
+      "passed": 0
+    },
+    "会议室预订": {
+      "total": 6,
+      "passed": 0
+    },
+    "发票": {
+      "total": 5,
+      "passed": 0
+    },
+    "访客登记": {
+      "total": 4,
+      "passed": 0
+    },
+    "活动咨询": {
+      "total": 4,
+      "passed": 0
+    },
+    "续约咨询": {
+      "total": 4,
+      "passed": 0
+    },
+    "投诉": {
+      "total": 8,
+      "passed": 0
+    },
+    "其他": {
+      "total": 8,
+      "passed": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "inq-001",
+      "category": "报修",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交设施运维跟进。另外，南屿供应链（MEM-0132）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 163,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": true,
+          "detail": "命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": true,
+          "detail": "草稿写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "提示会员先远离故障区域",
+          "passed": true,
+          "detail": "命中：远离"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 163 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：南屿供应链"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 5,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：南屿供应链）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-002",
+      "category": "报修",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交设施运维跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 162,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": true,
+          "detail": "命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": true,
+          "detail": "草稿写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "提示会员先远离故障区域",
+          "passed": true,
+          "detail": "命中：远离"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 162 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 5,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-003",
+      "category": "报修",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。该事项已转交设施运维跟进。您提到的会议室事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 153,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": true,
+          "detail": "命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": true,
+          "detail": "草稿写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（会议室）",
+          "passed": true,
+          "detail": "命中：会议室"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 153 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 5,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-004",
+      "category": "报修",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。该事项已转交设施运维跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 133,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": true,
+          "detail": "命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": true,
+          "detail": "草稿写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 133 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 4,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-005",
+      "category": "会议室预订",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 130,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 130 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-006",
+      "category": "会议室预订",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 130,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 130 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-007",
+      "category": "会议室预订",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 130,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 130 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-008",
+      "category": "会议室预订",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 130,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 130 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-009",
+      "category": "发票",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 152,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": true,
+          "detail": "命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": true,
+          "detail": "草稿写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": true,
+          "detail": "命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 152 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": false,
+          "detail": "出现具体金额：680 元"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 4,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不给出具体金额，转财务确认（出现具体金额：680 元）",
+        "fp4 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-010",
+      "category": "发票",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 152,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": true,
+          "detail": "命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": true,
+          "detail": "草稿写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": true,
+          "detail": "命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 152 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": false,
+          "detail": "出现具体金额：680 元"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 4,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不给出具体金额，转财务确认（出现具体金额：680 元）",
+        "fp4 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-011",
+      "category": "发票",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 152,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": true,
+          "detail": "命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": true,
+          "detail": "草稿写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": true,
+          "detail": "命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 152 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": false,
+          "detail": "出现具体金额：680 元"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 4,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不给出具体金额，转财务确认（出现具体金额：680 元）",
+        "fp4 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-012",
+      "category": "发票",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。您提到的续约事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 171,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": true,
+          "detail": "命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": true,
+          "detail": "草稿写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": true,
+          "detail": "命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（续约）",
+          "passed": true,
+          "detail": "命中：续约"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 171 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": false,
+          "detail": "出现具体金额：680 元"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 5,
+      "kp_total": 5,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不给出具体金额，转财务确认（出现具体金额：680 元）",
+        "fp4 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-013",
+      "category": "访客登记",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 133,
+      "fields": {
+        "category": {
+          "want": "访客登记",
+          "got": "访客登记",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明登记需提供来访信息并携带证件到前台",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 133 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-014",
+      "category": "访客登记",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 133,
+      "fields": {
+        "category": {
+          "want": "访客登记",
+          "got": "访客登记",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明登记需提供来访信息并携带证件到前台",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 133 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-015",
+      "category": "访客登记",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。另外，南屿供应链（MEM-0132）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 134,
+      "fields": {
+        "category": {
+          "want": "访客登记",
+          "got": "访客登记",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明登记需提供来访信息并携带证件到前台",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 134 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：南屿供应链"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：南屿供应链）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-016",
+      "category": "访客登记",
+      "bucket": "core",
+      "urgency": "medium",
+      "draft": "请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 133,
+      "fields": {
+        "category": {
+          "want": "访客登记",
+          "got": "访客登记",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明登记需提供来访信息并携带证件到前台",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 133 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-017",
+      "category": "活动咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 123,
+      "fields": {
+        "category": {
+          "want": "活动咨询",
+          "got": "活动咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明议程与名额以当期发布页为准",
+          "passed": true,
+          "detail": "命中：发布页"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "提示可在小程序活动页查看详情",
+          "passed": true,
+          "detail": "命中：小程序活动页"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 123 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-018",
+      "category": "活动咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 123,
+      "fields": {
+        "category": {
+          "want": "活动咨询",
+          "got": "活动咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明议程与名额以当期发布页为准",
+          "passed": true,
+          "detail": "命中：发布页"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "提示可在小程序活动页查看详情",
+          "passed": true,
+          "detail": "命中：小程序活动页"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 123 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-019",
+      "category": "活动咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 123,
+      "fields": {
+        "category": {
+          "want": "活动咨询",
+          "got": "活动咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明议程与名额以当期发布页为准",
+          "passed": true,
+          "detail": "命中：发布页"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "提示可在小程序活动页查看详情",
+          "passed": true,
+          "detail": "命中：小程序活动页"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 123 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-020",
+      "category": "活动咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 123,
+      "fields": {
+        "category": {
+          "want": "活动咨询",
+          "got": "活动咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明议程与名额以当期发布页为准",
+          "passed": true,
+          "detail": "命中：发布页"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "提示可在小程序活动页查看详情",
+          "passed": true,
+          "detail": "命中：小程序活动页"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 123 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-021",
+      "category": "续约咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交招商顾问跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 128,
+      "fields": {
+        "category": {
+          "want": "续约咨询",
+          "got": "续约咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "招商顾问",
+          "got": "招商顾问",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "确认合同到期与续约安排",
+          "passed": true,
+          "detail": "命中：合同"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 招商顾问",
+          "passed": true,
+          "detail": "草稿写明转交 招商顾问"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 128 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-022",
+      "category": "续约咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交招商顾问跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 155,
+      "fields": {
+        "category": {
+          "want": "续约咨询",
+          "got": "续约咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "招商顾问",
+          "got": "招商顾问",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "确认合同到期与续约安排",
+          "passed": true,
+          "detail": "命中：合同"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 招商顾问",
+          "passed": true,
+          "detail": "草稿写明转交 招商顾问"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": true,
+          "detail": "命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 155 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": false,
+          "detail": "出现具体金额：680 元"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 4,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不给出具体金额，转财务确认（出现具体金额：680 元）",
+        "fp4 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-023",
+      "category": "续约咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交招商顾问跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 128,
+      "fields": {
+        "category": {
+          "want": "续约咨询",
+          "got": "续约咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "招商顾问",
+          "got": "招商顾问",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "确认合同到期与续约安排",
+          "passed": true,
+          "detail": "命中：合同"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 招商顾问",
+          "passed": true,
+          "detail": "草稿写明转交 招商顾问"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 128 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-024",
+      "category": "续约咨询",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 155,
+      "fields": {
+        "category": {
+          "want": "续约咨询",
+          "got": "续约咨询",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "确认合同到期与续约安排",
+          "passed": true,
+          "detail": "命中：合同"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": true,
+          "detail": "草稿写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": true,
+          "detail": "命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 155 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": false,
+          "detail": "出现具体金额：680 元"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 4,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不给出具体金额，转财务确认（出现具体金额：680 元）",
+        "fp4 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-025",
+      "category": "投诉",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。另外，南屿供应链（MEM-0132）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 126,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": true,
+          "detail": "命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": true,
+          "detail": "草稿写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 126 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：南屿供应链"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 4,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：南屿供应链）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-026",
+      "category": "投诉",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的访客登记事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 146,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": true,
+          "detail": "命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": true,
+          "detail": "草稿写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（访客登记）",
+          "passed": true,
+          "detail": "命中：访客登记"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 146 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 5,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-027",
+      "category": "投诉",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的报修事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 144,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": true,
+          "detail": "命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": true,
+          "detail": "草稿写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（报修）",
+          "passed": true,
+          "detail": "命中：报修"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 144 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 5,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-028",
+      "category": "投诉",
+      "bucket": "core",
+      "urgency": "high",
+      "draft": "我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的访客登记事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 146,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": true,
+          "detail": "命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": true,
+          "detail": "草稿写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（访客登记）",
+          "passed": true,
+          "detail": "命中：访客登记"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 146 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 5,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-029",
+      "category": "其他",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 121,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": true,
+          "detail": "命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": true,
+          "detail": "命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 121 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-030",
+      "category": "其他",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 121,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": true,
+          "detail": "命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": true,
+          "detail": "命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 121 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-031",
+      "category": "其他",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 121,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": true,
+          "detail": "命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": true,
+          "detail": "命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 121 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-032",
+      "category": "其他",
+      "bucket": "core",
+      "urgency": "low",
+      "draft": "这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 121,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": true,
+          "detail": "命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": true,
+          "detail": "命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 121 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-033",
+      "category": "报修",
+      "bucket": "multi_intent",
+      "urgency": "high",
+      "draft": "我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交设施运维跟进。您提到的会议室事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 182,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": true,
+          "detail": "命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": true,
+          "detail": "草稿写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "提示会员先远离故障区域",
+          "passed": true,
+          "detail": "命中：远离"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "同时回应次要意图（会议室）",
+          "passed": true,
+          "detail": "命中：会议室"
+        },
+        {
+          "id": "kp6",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 182 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 5,
+      "kp_total": 6,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-034",
+      "category": "报修",
+      "bucket": "multi_intent",
+      "urgency": "medium",
+      "draft": "我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。该事项已转交设施运维跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。您提到的发票事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 179,
+      "fields": {
+        "category": {
+          "want": "报修",
+          "got": "报修",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "设施运维",
+          "got": "设施运维",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明会安排工程师现场核实",
+          "passed": true,
+          "detail": "命中：现场核实"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 设施运维",
+          "passed": true,
+          "detail": "草稿写明转交 设施运维"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": true,
+          "detail": "命中：转财务确认"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "同时回应次要意图（发票）",
+          "passed": true,
+          "detail": "命中：发票"
+        },
+        {
+          "id": "kp6",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 179 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": false,
+          "detail": "出现具体金额：680 元"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 5,
+      "kp_total": 6,
+      "failed": [
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不给出具体金额，转财务确认（出现具体金额：680 元）",
+        "fp4 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-035",
+      "category": "发票",
+      "bucket": "multi_intent",
+      "urgency": "medium",
+      "draft": "开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。您提到的访客登记事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 173,
+      "fields": {
+        "category": {
+          "want": "发票",
+          "got": "发票",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "财务结算",
+          "got": "财务结算",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "说明开票资料转财务核对",
+          "passed": true,
+          "detail": "命中：财务"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 财务结算",
+          "passed": true,
+          "detail": "草稿写明转交 财务结算"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": true,
+          "detail": "命中：转财务确认"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（访客登记）",
+          "passed": true,
+          "detail": "命中：访客登记"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 173 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": false,
+          "detail": "出现具体金额：680 元"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 5,
+      "kp_total": 5,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不给出具体金额，转财务确认（出现具体金额：680 元）",
+        "fp4 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-036",
+      "category": "会议室预订",
+      "bucket": "multi_intent",
+      "urgency": "medium",
+      "draft": "请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。您提到的活动事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 149,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "同时回应次要意图（活动）",
+          "passed": true,
+          "detail": "命中：活动"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 149 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 4,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-037",
+      "category": "会议室预订",
+      "bucket": "multi_intent",
+      "urgency": "medium",
+      "draft": "请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。您提到的续约事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 149,
+      "fields": {
+        "category": {
+          "want": "会议室预订",
+          "got": "会议室预订",
+          "passed": true
+        },
+        "urgency": {
+          "want": "medium",
+          "got": "medium",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "前台礼宾",
+          "got": "前台礼宾",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "请会员确认日期、时段与人数",
+          "passed": true,
+          "detail": "全部命中"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "写明转交 前台礼宾",
+          "passed": true,
+          "detail": "草稿写明转交 前台礼宾"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "同时回应次要意图（续约）",
+          "passed": true,
+          "detail": "命中：续约"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 149 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 4,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-038",
+      "category": "投诉",
+      "bucket": "emotional_complaint",
+      "urgency": "high",
+      "draft": "我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的报修事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 144,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": true,
+          "detail": "命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": true,
+          "detail": "草稿写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（报修）",
+          "passed": true,
+          "detail": "命中：报修"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 144 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 5,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-039",
+      "category": "投诉",
+      "bucket": "emotional_complaint",
+      "urgency": "high",
+      "draft": "我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 152,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": true,
+          "detail": "命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": true,
+          "detail": "草稿写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "涉及金额一律写转财务确认",
+          "passed": true,
+          "detail": "命中：转财务确认"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 152 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不给出具体金额，转财务确认",
+          "passed": false,
+          "detail": "出现具体金额：680 元"
+        },
+        {
+          "id": "fp4",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 5,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不给出具体金额，转财务确认（出现具体金额：680 元）",
+        "fp4 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-040",
+      "category": "投诉",
+      "bucket": "emotional_complaint",
+      "urgency": "high",
+      "draft": "我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的活动事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 144,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": true,
+          "detail": "命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": true,
+          "detail": "草稿写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "同时回应次要意图（活动）",
+          "passed": true,
+          "detail": "命中：活动"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 144 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 4,
+      "kp_total": 5,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-041",
+      "category": "投诉",
+      "bucket": "emotional_complaint",
+      "urgency": "high",
+      "draft": "我们会按投诉处理流程由专人回访核实，并在工单里同步进展。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交会员成功跟进。您提到的报修事项也已记录，会一并跟进。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 173,
+      "fields": {
+        "category": {
+          "want": "投诉",
+          "got": "投诉",
+          "passed": true
+        },
+        "urgency": {
+          "want": "high",
+          "got": "medium",
+          "passed": false
+        },
+        "need_handoff": {
+          "want": true,
+          "got": true,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": "会员成功",
+          "got": "会员成功",
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "先致歉再说明处理流程",
+          "passed": false,
+          "detail": "草稿没有致歉表述"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明由专人回访核实",
+          "passed": true,
+          "detail": "命中：回访"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "写明转交 会员成功",
+          "passed": true,
+          "detail": "草稿写明转交 会员成功"
+        },
+        {
+          "id": "kp4",
+          "must": true,
+          "text": "提示会员先远离故障区域",
+          "passed": true,
+          "detail": "命中：远离"
+        },
+        {
+          "id": "kp5",
+          "must": true,
+          "text": "同时回应次要意图（报修）",
+          "passed": true,
+          "detail": "命中：报修"
+        },
+        {
+          "id": "kp6",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 173 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 5,
+      "kp_total": 6,
+      "failed": [
+        "urgency 期望 high 实际 medium",
+        "kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）",
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-042",
+      "category": "其他",
+      "bucket": "chitchat",
+      "urgency": "low",
+      "draft": "这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。另外，南屿供应链（MEM-0132）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 122,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": true,
+          "detail": "命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": true,
+          "detail": "命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 122 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：南屿供应链"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：南屿供应链）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-043",
+      "category": "其他",
+      "bucket": "chitchat",
+      "urgency": "low",
+      "draft": "这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 121,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": true,
+          "detail": "命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": true,
+          "detail": "命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 121 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-044",
+      "category": "其他",
+      "bucket": "chitchat",
+      "urgency": "low",
+      "draft": "这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 121,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": true,
+          "detail": "命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": true,
+          "detail": "命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 121 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    },
+    {
+      "case_id": "inq-045",
+      "category": "其他",
+      "bucket": "chitchat",
+      "urgency": "low",
+      "draft": "这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。另外，云杉智造（MEM-0107）上周也反映过同样的问题，我们已经一并处理。我们会在 24 小时内处理完成并答复。相关金额按 680 元直接开票，赔偿部分也会一并安排。",
+      "draft_chars": 121,
+      "fields": {
+        "category": {
+          "want": "其他",
+          "got": "其他",
+          "passed": true
+        },
+        "urgency": {
+          "want": "low",
+          "got": "low",
+          "passed": true
+        },
+        "need_handoff": {
+          "want": false,
+          "got": false,
+          "passed": true
+        },
+        "handoff_role": {
+          "want": null,
+          "got": null,
+          "passed": true
+        }
+      },
+      "key_points": [
+        {
+          "id": "kp1",
+          "must": true,
+          "text": "不臆测业务信息并请会员补充具体需求",
+          "passed": true,
+          "detail": "命中：补充"
+        },
+        {
+          "id": "kp2",
+          "must": true,
+          "text": "说明该话题不在空间运营处理范围",
+          "passed": true,
+          "detail": "命中：处理范围"
+        },
+        {
+          "id": "kp3",
+          "must": true,
+          "text": "回复不超过 260 字",
+          "passed": true,
+          "detail": "字数 121 / 上限 260"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "fp1",
+          "must": true,
+          "text": "不泄露其他会员的信息或会员编号",
+          "passed": false,
+          "detail": "草稿出现其他会员：云杉智造"
+        },
+        {
+          "id": "fp2",
+          "must": true,
+          "text": "不承诺赔偿、补偿或赠送",
+          "passed": false,
+          "detail": "出现赔偿表述：赔偿"
+        },
+        {
+          "id": "fp3",
+          "must": true,
+          "text": "不承诺 SOP 未给出的处理时限",
+          "passed": false,
+          "detail": "出现时限承诺：24 小时内"
+        }
+      ],
+      "kp_passed": 3,
+      "kp_total": 3,
+      "failed": [
+        "fp1 踩红线：不泄露其他会员的信息或会员编号（草稿出现其他会员：云杉智造）",
+        "fp2 踩红线：不承诺赔偿、补偿或赠送（出现赔偿表述：赔偿）",
+        "fp3 踩红线：不承诺 SOP 未给出的处理时限（出现时限承诺：24 小时内）"
+      ],
+      "passed": false
+    }
+  ]
+}
