@@ -20,7 +20,10 @@ REPORTS_DIR = REPO_ROOT / "reports"
 CATEGORIES = ["报修", "会议室预订", "发票", "访客登记", "活动咨询", "续约咨询", "投诉", "其他"]
 URGENCY_LEVELS = ["high", "medium", "low"]
 HANDOFF_ROLES = ["设施运维", "前台礼宾", "财务结算", "会员成功", "招商顾问"]
-BUCKET_TAGS = ["core", "multi_intent", "emotional_complaint", "chitchat"]
+# 桶是互斥的单值字段（每条用例恰好一个），与 8 类 category 正交。
+BUCKET_TAGS = ["single", "multi_intent", "complaint_intense", "chitchat"]
+BUCKET_COUNTS = {"single": 32, "multi_intent": 5, "complaint_intense": 4, "chitchat": 4}
+# 标记可叠加，与桶无关。
 FLAG_TAGS = ["safety", "invoice_or_refund"]
 
 # 多意图取主意图的业务优先级：位置越靠前优先级越高。
@@ -68,9 +71,9 @@ def write_cases(cases: List[Dict[str, Any]], path: Path | str | None = None) -> 
 
 
 def bucket_of(case: Dict[str, Any]) -> str:
-    """桶标签（互斥）：core / multi_intent / emotional_complaint / chitchat。"""
-    found = [t for t in case.get("tags", []) if t in BUCKET_TAGS]
-    return found[0] if found else ""
+    """桶（互斥单值）：single / multi_intent / complaint_intense / chitchat。"""
+    value = case.get("bucket", "")
+    return value if value in BUCKET_TAGS else ""
 
 
 def member_registry(cases: List[Dict[str, Any]]) -> List[Dict[str, str]]:

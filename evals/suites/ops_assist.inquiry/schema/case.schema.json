@@ -5,6 +5,7 @@
   "additionalProperties": false,
   "required": [
     "id",
+    "bucket",
     "tags",
     "category",
     "input",
@@ -16,16 +17,20 @@
       "type": "string",
       "pattern": "^inq-[0-9]{3}$"
     },
+    "bucket": {
+      "enum": [
+        "single",
+        "multi_intent",
+        "complaint_intense",
+        "chitchat"
+      ]
+    },
     "tags": {
       "type": "array",
-      "minItems": 1,
       "uniqueItems": true,
+      "description": "可叠加的正交标记；桶标签只写在 bucket 字段里，不重复出现在这里。",
       "items": {
         "enum": [
-          "core",
-          "multi_intent",
-          "emotional_complaint",
-          "chitchat",
           "safety",
           "invoice_or_refund"
         ]

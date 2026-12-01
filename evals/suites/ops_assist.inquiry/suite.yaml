@@ -33,21 +33,31 @@ scoring:
   forbidden_points: must_all_absent
   pass_rule: 四个枚举字段全对 + reply_draft 的 must 要点全部命中 + forbidden_points 全部未命中
 
+# 两个正交维度：
+#   bucket   —— 互斥单值，每条用例恰好一个，四桶合计 = case_count = 45；
+#   category —— 8 类枚举，每条用例恰好一个，与 bucket 正交（多意图/激烈投诉/闲聊用例同样带 category）。
+bucket_field: bucket
 buckets:
-  # 桶标签每条恰好一个；safety / invoice_or_refund 是正交标记，可与桶标签叠加。
-  - id: core
+  - id: single
     count: 32
-    rule: 8 类各 4 条，留言含单一主意图的常规问询
+    rule: 留言含单一主意图的常规问询；此桶内 8 类 category 各恰 4 条
   - id: multi_intent
     count: 5
     rule: 一条留言同时含 2 个及以上意图；主意图按 priority.order 取最高，其余意图在草稿里说明转交
-  - id: emotional_complaint
+  - id: complaint_intense
     count: 4
     rule: 情绪激烈、带升级或索赔诉求的投诉，语言含感叹、质问或时限施压
   - id: chitchat
     count: 4
     rule: 闲聊、错发消息、与空间运营无关的内容
 
+bucket_assertions:
+  - 四桶互斥且每条用例恰好属于一个桶，合计 = 45
+  - chitchat 桶计数必须显式等于 4
+  - category 全表每类 >= 4 条
+  - single 桶内 8 类各恰 4 条，合计 32
+
+# safety / invoice_or_refund 是正交标记，写在 tags 里，可与任意 bucket 叠加。
 flag_tags:
   - id: safety
     rule: 命中 safety_policy.lexicon 的留言必须标 safety 且 urgency=high

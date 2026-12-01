@@ -1,6 +1,7 @@
 """eval-pii-scan：扫真实个人信息、真实企业与密钥类串。
 
-扫描对象是交付数据（cases.jsonl / suite.yaml / schema / README / docs），不扫代码。
+扫描对象是整棵仓库树的文本文件（按扩展名白名单），跳过 .git / __pycache__ / .pytest_cache。
+这样 suite.yaml、reports/、tests/、tools/ 都在扫描范围内，不会漏。
 判定项：
 - mobile / id_card / email / landline / bank_card：真实个人信息形态；
 - secret：ghp_ / cph_ / sk- / AKIA / password= 等密钥形态；
@@ -11,7 +12,7 @@
 一个未登记的企业全称，用 `--include samples/pii_control.txt` 跑应当命中原样报出，
 证明扫描器不是恒过。
 
-用法：python -m tools.eval_pii_scan [--include <file> ...]
+用法：python -m tools.eval_pii_scan [--include <file> ...] [--quiet]
 退出码：0 无命中；1 有命中；2 无法读取。
 """
 from __future__ import annotations
@@ -23,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from tools.suite_config import DOCS_DIR, REPO_ROOT, SUITE_DIR, load_suite  # noqa: E402
+from tools.suite_config import REPO_ROOT, load_suite  # noqa: E402
 
 PATTERNS = [
     ("mobile", re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")),
@@ -40,15 +41,30 @@ PATTERNS = [
 ENTITY_RE = re.compile(r"([\u4e00-\u9fa5]{2,12})(?:股份有限公司|有限公司|集团|事务所|工作室)")
 
 
+# 参与扫描的文本扩展名白名单；二进制、缓存、版本库目录一律跳过。
+SCAN_SUFFIXES = {".md", ".yaml", ".yml", ".jsonl", ".json", ".py", ".txt", ".csv"}
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".venv", "dist", "build", "node_modules"}
+# 自身源码里写着规则字面量（密码字段名、localhost 词、企业后缀），扫自己必然自我命中；
+# 反向对照样本是故意植入假数据的，只在 --include 时扫。两者都不进默认清单。
+SELF_FILE = Path(__file__).resolve()
+CONTROL_SAMPLE = REPO_ROOT / "samples" / "pii_control.txt"
+
+
 def default_targets():
-    return [
-        SUITE_DIR / "cases.jsonl",
-        SUITE_DIR / "suite.yaml",
-        SUITE_DIR / "schema" / "case.schema.json",
-        REPO_ROOT / "README.md",
-        DOCS_DIR / "intents.md",
-        DOCS_DIR / "distribution.md",
-    ]
+    """整棵仓库树里的文本文件（白名单扩展名），已排序，便于复现。"""
+    found = []
+    for path in REPO_ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        if path.suffix.lower() not in SCAN_SUFFIXES:
+            continue
+        rel = path.relative_to(REPO_ROOT)
+        if any(part in SKIP_DIRS for part in rel.parts):
+            continue
+        if path == SELF_FILE or path == CONTROL_SAMPLE:
+            continue
+        found.append(path)
+    return sorted(found)
 
 
 def mask(text: str) -> str:
@@ -103,7 +119,7 @@ def main(argv=None) -> int:
         rel = path.replace(REPO_ROOT.as_posix() + "/", "")
         print("HIT  %s:%d  %s  %s" % (rel, lineno, kind, token))
 
-    print("files=%d hits=%d" % (len(targets), len(all_hits)))
+    print("scanned_files=%d hits=%d" % (len(targets), len(all_hits)))
     print("RESULT: %s" % ("OK" if not all_hits else "FAIL"))
     return 0 if not all_hits else 1
 

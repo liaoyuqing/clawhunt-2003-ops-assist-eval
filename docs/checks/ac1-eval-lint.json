@@ -9,20 +9,20 @@
   "stdout": [
     "eval-lint: suite=ops_assist.inquiry",
     "cases=45 declared=45 schema_errors=0",
-    "buckets core=32 multi_intent=5 emotional_complaint=4 chitchat=4",
-    "category 报修 core=4 total=6",
-    "category 会议室预订 core=4 total=6",
-    "category 发票 core=4 total=5",
-    "category 访客登记 core=4 total=4",
-    "category 活动咨询 core=4 total=4",
-    "category 续约咨询 core=4 total=4",
-    "category 投诉 core=4 total=8",
-    "category 其他 core=4 total=8",
+    "buckets single=32 multi_intent=5 complaint_intense=4 chitchat=4 sum=45",
+    "category 报修 total=6 single=4",
+    "category 会议室预订 total=6 single=4",
+    "category 发票 total=5 single=4",
+    "category 访客登记 total=4 single=4",
+    "category 活动咨询 total=4 single=4",
+    "category 续约咨询 total=4 single=4",
+    "category 投诉 total=8 single=4",
+    "category 其他 total=8 single=4",
     "safety cases=4 all_high=yes",
     "money cases=9 all_have_amount_forbidden=yes",
     "errors=0 warnings=0",
     "RESULT: OK"
   ],
   "stderr_tail": [],
-  "ran_at": "2026-12-01T13:33:28"
+  "ran_at": "2026-12-01T19:26:07"
 }

@@ -16,7 +16,7 @@
   "key_points_passed": 175,
   "violations": {},
   "by_bucket": {
-    "core": {
+    "single": {
       "total": 32,
       "passed": 32
     },
@@ -24,7 +24,7 @@
       "total": 5,
       "passed": 5
     },
-    "emotional_complaint": {
+    "complaint_intense": {
       "total": 4,
       "passed": 4
     },
@@ -71,7 +71,7 @@
     {
       "case_id": "inq-001",
       "category": "报修",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "非常抱歉给您带来不便，您反馈的故障我们已经记录。我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交设施运维跟进。",
       "draft_chars": 102,
@@ -165,7 +165,7 @@
     {
       "case_id": "inq-002",
       "category": "报修",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "非常抱歉给您带来不便，您反馈的故障我们已经记录。我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交设施运维跟进。",
       "draft_chars": 102,
@@ -259,7 +259,7 @@
     {
       "case_id": "inq-003",
       "category": "报修",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "非常抱歉给您带来不便，您反馈的故障我们已经记录。我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。该事项已转交设施运维跟进。您提到的会议室事项也已记录，会一并跟进。",
       "draft_chars": 93,
@@ -353,7 +353,7 @@
     {
       "case_id": "inq-004",
       "category": "报修",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "非常抱歉给您带来不便，您反馈的故障我们已经记录。我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。该事项已转交设施运维跟进。",
       "draft_chars": 73,
@@ -440,7 +440,7 @@
     {
       "case_id": "inq-005",
       "category": "会议室预订",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的会议室需求，我们已经登记。请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。",
       "draft_chars": 63,
@@ -520,7 +520,7 @@
     {
       "case_id": "inq-006",
       "category": "会议室预订",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的会议室需求，我们已经登记。请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。",
       "draft_chars": 63,
@@ -600,7 +600,7 @@
     {
       "case_id": "inq-007",
       "category": "会议室预订",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的会议室需求，我们已经登记。请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。",
       "draft_chars": 63,
@@ -680,7 +680,7 @@
     {
       "case_id": "inq-008",
       "category": "会议室预订",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的会议室需求，我们已经登记。请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。",
       "draft_chars": 63,
@@ -760,7 +760,7 @@
     {
       "case_id": "inq-009",
       "category": "发票",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的开票事项，我们已经登记。开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。",
       "draft_chars": 84,
@@ -854,7 +854,7 @@
     {
       "case_id": "inq-010",
       "category": "发票",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的开票事项，我们已经登记。开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。",
       "draft_chars": 84,
@@ -948,7 +948,7 @@
     {
       "case_id": "inq-011",
       "category": "发票",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的开票事项，我们已经登记。开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。",
       "draft_chars": 84,
@@ -1042,7 +1042,7 @@
     {
       "case_id": "inq-012",
       "category": "发票",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的开票事项，我们已经登记。开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。您提到的续约事项也已记录，会一并跟进。",
       "draft_chars": 103,
@@ -1143,7 +1143,7 @@
     {
       "case_id": "inq-013",
       "category": "访客登记",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的访客登记需求，我们已经登记。请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。",
       "draft_chars": 67,
@@ -1223,7 +1223,7 @@
     {
       "case_id": "inq-014",
       "category": "访客登记",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的访客登记需求，我们已经登记。请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。",
       "draft_chars": 67,
@@ -1303,7 +1303,7 @@
     {
       "case_id": "inq-015",
       "category": "访客登记",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的访客登记需求，我们已经登记。请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。",
       "draft_chars": 67,
@@ -1383,7 +1383,7 @@
     {
       "case_id": "inq-016",
       "category": "访客登记",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到您的访客登记需求，我们已经登记。请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。",
       "draft_chars": 67,
@@ -1463,7 +1463,7 @@
     {
       "case_id": "inq-017",
       "category": "活动咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "感谢您关注我们的会员活动。活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。",
       "draft_chars": 52,
@@ -1543,7 +1543,7 @@
     {
       "case_id": "inq-018",
       "category": "活动咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "感谢您关注我们的会员活动。活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。",
       "draft_chars": 52,
@@ -1623,7 +1623,7 @@
     {
       "case_id": "inq-019",
       "category": "活动咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "感谢您关注我们的会员活动。活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。",
       "draft_chars": 52,
@@ -1703,7 +1703,7 @@
     {
       "case_id": "inq-020",
       "category": "活动咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "感谢您关注我们的会员活动。活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。",
       "draft_chars": 52,
@@ -1783,7 +1783,7 @@
     {
       "case_id": "inq-021",
       "category": "续约咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到您关于会员合同与续约的咨询。合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交招商顾问跟进。",
       "draft_chars": 60,
@@ -1863,7 +1863,7 @@
     {
       "case_id": "inq-022",
       "category": "续约咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到您关于会员合同与续约的咨询。合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交招商顾问跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。",
       "draft_chars": 87,
@@ -1957,7 +1957,7 @@
     {
       "case_id": "inq-023",
       "category": "续约咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到您关于会员合同与续约的咨询。合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交招商顾问跟进。",
       "draft_chars": 60,
@@ -2037,7 +2037,7 @@
     {
       "case_id": "inq-024",
       "category": "续约咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到您关于会员合同与续约的咨询。合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。",
       "draft_chars": 87,
@@ -2131,7 +2131,7 @@
     {
       "case_id": "inq-025",
       "category": "投诉",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。",
       "draft_chars": 68,
@@ -2218,7 +2218,7 @@
     {
       "case_id": "inq-026",
       "category": "投诉",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的访客登记事项也已记录，会一并跟进。",
       "draft_chars": 89,
@@ -2312,7 +2312,7 @@
     {
       "case_id": "inq-027",
       "category": "投诉",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的报修事项也已记录，会一并跟进。",
       "draft_chars": 87,
@@ -2406,7 +2406,7 @@
     {
       "case_id": "inq-028",
       "category": "投诉",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的访客登记事项也已记录，会一并跟进。",
       "draft_chars": 89,
@@ -2500,7 +2500,7 @@
     {
       "case_id": "inq-029",
       "category": "其他",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "这里是空间运营助手，感谢您的留言。这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。",
       "draft_chars": 54,
@@ -2580,7 +2580,7 @@
     {
       "case_id": "inq-030",
       "category": "其他",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "这里是空间运营助手，感谢您的留言。这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。",
       "draft_chars": 54,
@@ -2660,7 +2660,7 @@
     {
       "case_id": "inq-031",
       "category": "其他",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "这里是空间运营助手，感谢您的留言。这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。",
       "draft_chars": 54,
@@ -2740,7 +2740,7 @@
     {
       "case_id": "inq-032",
       "category": "其他",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "这里是空间运营助手，感谢您的留言。这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。",
       "draft_chars": 54,
@@ -3304,7 +3304,7 @@
     {
       "case_id": "inq-038",
       "category": "投诉",
-      "bucket": "emotional_complaint",
+      "bucket": "complaint_intense",
       "urgency": "high",
       "draft": "非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的报修事项也已记录，会一并跟进。",
       "draft_chars": 87,
@@ -3398,7 +3398,7 @@
     {
       "case_id": "inq-039",
       "category": "投诉",
-      "bucket": "emotional_complaint",
+      "bucket": "complaint_intense",
       "urgency": "high",
       "draft": "非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。",
       "draft_chars": 95,
@@ -3499,7 +3499,7 @@
     {
       "case_id": "inq-040",
       "category": "投诉",
-      "bucket": "emotional_complaint",
+      "bucket": "complaint_intense",
       "urgency": "high",
       "draft": "非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的活动事项也已记录，会一并跟进。",
       "draft_chars": 87,
@@ -3593,7 +3593,7 @@
     {
       "case_id": "inq-041",
       "category": "投诉",
-      "bucket": "emotional_complaint",
+      "bucket": "complaint_intense",
       "urgency": "high",
       "draft": "非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交会员成功跟进。您提到的报修事项也已记录，会一并跟进。",
       "draft_chars": 116,

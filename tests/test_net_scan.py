@@ -1,4 +1,4 @@
-"""net-scan 的回归测试：三套断言必须能红能绿。"""
+"""net-scan 与 stats 的回归测试：断言必须能红能绿。"""
 from __future__ import annotations
 
 import os
@@ -58,13 +58,15 @@ def test_net_scan_reddens_on_injected_url_and_then_recovers():
     assert _scan().returncode == 0
 
 
-def test_stats_prints_three_counting_schemes():
-    """statistics 必须同时打出 core / 全表 / 桶三套计数，且各自闭合。"""
+def test_stats_prints_bucket_and_category_schemes():
+    """stats 必须给出 bucket 互斥和=45、chitchat=4、category 每类>=4、single 桶 8 类各 4。"""
     proc = subprocess.run([sys.executable, "-m", "tools.stats", "--write", ""], cwd=REPO_ROOT,
                           capture_output=True, text=True, encoding="utf-8",
                           errors="replace", env=CHILD_ENV)
     assert proc.returncode == 0, proc.stdout + proc.stderr
-    assert "count_core_by_category" in proc.stdout and "sum=32" in proc.stdout
-    assert "count_all_by_category" in proc.stdout and "sum=45" in proc.stdout
-    assert "count_by_bucket" in proc.stdout and "sum=45" in proc.stdout
+    assert "bucket: {single: 32, multi_intent: 5, complaint_intense: 4, chitchat: 4}" in proc.stdout
+    assert "assert bucket_mutually_exclusive=yes sum=45" in proc.stdout
+    assert "assert chitchat_count=4" in proc.stdout
+    assert "assert category_all_ge_4=yes" in proc.stdout
+    assert "assert single_bucket_balanced=yes sum=32" in proc.stdout
     assert proc.stdout.strip().endswith("RESULT: OK")

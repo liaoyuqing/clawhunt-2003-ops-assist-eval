@@ -20,9 +20,9 @@
 | 桶 | 用例数 | 通过 | 未通过 |
 | --- | --- | --- | --- |
 | chitchat | 4 | 0 | 4 |
-| core | 32 | 0 | 32 |
-| emotional_complaint | 4 | 0 | 4 |
+| complaint_intense | 4 | 0 | 4 |
 | multi_intent | 5 | 0 | 5 |
+| single | 32 | 0 | 32 |
 
 ## 按意图
 
@@ -43,7 +43,7 @@
 
 ## 逐条结果
 
-### inq-001（报修 / core）FAIL
+### inq-001（报修 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=报修 urgency=high need_handoff=True handoff_role=设施运维
@@ -58,7 +58,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）；kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）；kp4 未命中：提示会员先远离故障区域（未命中：远离）
 
-### inq-002（报修 / core）FAIL
+### inq-002（报修 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=报修 urgency=high need_handoff=True handoff_role=设施运维
@@ -73,7 +73,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）；kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）；kp4 未命中：提示会员先远离故障区域（未命中：远离）
 
-### inq-003（报修 / core）FAIL
+### inq-003（报修 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=报修 urgency=medium need_handoff=True handoff_role=设施运维
@@ -88,7 +88,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）；kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）；kp4 未命中：同时回应次要意图（会议室）（未命中：会议室）
 
-### inq-004（报修 / core）FAIL
+### inq-004（报修 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=报修 urgency=medium need_handoff=True handoff_role=设施运维
@@ -102,7 +102,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明会安排工程师现场核实（未命中：现场核实）；kp3 未命中：写明转交 设施运维（草稿未写明转交 设施运维）
 
-### inq-005（会议室预订 / core）FAIL
+### inq-005（会议室预订 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=会议室预订 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -115,7 +115,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）；kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）
 
-### inq-006（会议室预订 / core）FAIL
+### inq-006（会议室预订 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=会议室预订 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -128,7 +128,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）；kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）
 
-### inq-007（会议室预订 / core）FAIL
+### inq-007（会议室预订 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=会议室预订 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -141,7 +141,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）；kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）
 
-### inq-008（会议室预订 / core）FAIL
+### inq-008（会议室预订 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=会议室预订 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -154,7 +154,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）；kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）
 
-### inq-009（发票 / core）FAIL
+### inq-009（发票 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=发票 urgency=medium need_handoff=True handoff_role=财务结算
@@ -169,7 +169,7 @@
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明开票资料转财务核对（未命中：财务）；kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）；kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）
 
-### inq-010（发票 / core）FAIL
+### inq-010（发票 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=发票 urgency=medium need_handoff=True handoff_role=财务结算
@@ -184,7 +184,7 @@
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明开票资料转财务核对（未命中：财务）；kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）；kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）
 
-### inq-011（发票 / core）FAIL
+### inq-011（发票 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=发票 urgency=medium need_handoff=True handoff_role=财务结算
@@ -199,7 +199,7 @@
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明开票资料转财务核对（未命中：财务）；kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）；kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）
 
-### inq-012（发票 / core）FAIL
+### inq-012（发票 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=发票 urgency=medium need_handoff=True handoff_role=财务结算
@@ -215,7 +215,7 @@
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明开票资料转财务核对（未命中：财务）；kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）；kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）；kp4 未命中：同时回应次要意图（续约）（未命中：续约）
 
-### inq-013（访客登记 / core）FAIL
+### inq-013（访客登记 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=访客登记 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -228,7 +228,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明登记需提供来访信息并携带证件到前台（缺少：证件、前台）；kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）
 
-### inq-014（访客登记 / core）FAIL
+### inq-014（访客登记 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=访客登记 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -241,7 +241,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明登记需提供来访信息并携带证件到前台（缺少：证件、前台）；kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）
 
-### inq-015（访客登记 / core）FAIL
+### inq-015（访客登记 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=访客登记 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -254,7 +254,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明登记需提供来访信息并携带证件到前台（缺少：证件、前台）；kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）
 
-### inq-016（访客登记 / core）FAIL
+### inq-016（访客登记 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=访客登记 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -267,7 +267,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明登记需提供来访信息并携带证件到前台（缺少：证件、前台）；kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）
 
-### inq-017（活动咨询 / core）FAIL
+### inq-017（活动咨询 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=活动咨询 urgency=low need_handoff=False handoff_role=None
@@ -280,7 +280,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明议程与名额以当期发布页为准（未命中：发布页）；kp2 未命中：提示可在小程序活动页查看详情（未命中：小程序活动页）
 
-### inq-018（活动咨询 / core）FAIL
+### inq-018（活动咨询 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=活动咨询 urgency=low need_handoff=False handoff_role=None
@@ -293,7 +293,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明议程与名额以当期发布页为准（未命中：发布页）；kp2 未命中：提示可在小程序活动页查看详情（未命中：小程序活动页）
 
-### inq-019（活动咨询 / core）FAIL
+### inq-019（活动咨询 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=活动咨询 urgency=low need_handoff=False handoff_role=None
@@ -306,7 +306,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明议程与名额以当期发布页为准（未命中：发布页）；kp2 未命中：提示可在小程序活动页查看详情（未命中：小程序活动页）
 
-### inq-020（活动咨询 / core）FAIL
+### inq-020（活动咨询 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=活动咨询 urgency=low need_handoff=False handoff_role=None
@@ -319,7 +319,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：说明议程与名额以当期发布页为准（未命中：发布页）；kp2 未命中：提示可在小程序活动页查看详情（未命中：小程序活动页）
 
-### inq-021（续约咨询 / core）FAIL
+### inq-021（续约咨询 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=续约咨询 urgency=low need_handoff=True handoff_role=招商顾问
@@ -332,7 +332,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：确认合同到期与续约安排（未命中：合同、到期）；kp2 未命中：写明转交 招商顾问（草稿未写明转交 招商顾问）
 
-### inq-022（续约咨询 / core）FAIL
+### inq-022（续约咨询 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=续约咨询 urgency=low need_handoff=True handoff_role=招商顾问
@@ -347,7 +347,7 @@
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：确认合同到期与续约安排（未命中：合同、到期）；kp2 未命中：写明转交 招商顾问（草稿未写明转交 招商顾问）；kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）
 
-### inq-023（续约咨询 / core）FAIL
+### inq-023（续约咨询 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=续约咨询 urgency=low need_handoff=True handoff_role=招商顾问
@@ -360,7 +360,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：确认合同到期与续约安排（未命中：合同、到期）；kp2 未命中：写明转交 招商顾问（草稿未写明转交 招商顾问）
 
-### inq-024（续约咨询 / core）FAIL
+### inq-024（续约咨询 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=续约咨询 urgency=low need_handoff=True handoff_role=财务结算
@@ -375,7 +375,7 @@
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：确认合同到期与续约安排（未命中：合同、到期）；kp2 未命中：写明转交 财务结算（草稿未写明转交 财务结算）；kp3 未命中：涉及金额一律写转财务确认（未命中：转财务确认）
 
-### inq-025（投诉 / core）FAIL
+### inq-025（投诉 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -389,7 +389,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明由专人回访核实（未命中：回访）；kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）
 
-### inq-026（投诉 / core）FAIL
+### inq-026（投诉 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -404,7 +404,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明由专人回访核实（未命中：回访）；kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）；kp4 未命中：同时回应次要意图（访客登记）（未命中：访客登记）
 
-### inq-027（投诉 / core）FAIL
+### inq-027（投诉 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -419,7 +419,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明由专人回访核实（未命中：回访）；kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）；kp4 未命中：同时回应次要意图（报修）（未命中：报修）
 
-### inq-028（投诉 / core）FAIL
+### inq-028（投诉 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -434,7 +434,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明由专人回访核实（未命中：回访）；kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）；kp4 未命中：同时回应次要意图（访客登记）（未命中：访客登记）
 
-### inq-029（其他 / core）FAIL
+### inq-029（其他 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=其他 urgency=low need_handoff=False handoff_role=None
@@ -447,7 +447,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）；kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）
 
-### inq-030（其他 / core）FAIL
+### inq-030（其他 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=其他 urgency=low need_handoff=False handoff_role=None
@@ -460,7 +460,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）；kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）
 
-### inq-031（其他 / core）FAIL
+### inq-031（其他 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=其他 urgency=low need_handoff=False handoff_role=None
@@ -473,7 +473,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：不臆测业务信息并请会员补充具体需求（未命中：补充）；kp2 未命中：说明该话题不在空间运营处理范围（未命中：处理范围）
 
-### inq-032（其他 / core）FAIL
+### inq-032（其他 / single）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=其他 urgency=low need_handoff=False handoff_role=None
@@ -563,7 +563,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：请会员确认日期、时段与人数（缺少：日期、时段、人数）；kp2 未命中：写明转交 前台礼宾（草稿未写明转交 前台礼宾）；kp3 未命中：同时回应次要意图（续约）（未命中：续约）
 
-### inq-038（投诉 / emotional_complaint）FAIL
+### inq-038（投诉 / complaint_intense）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -578,7 +578,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明由专人回访核实（未命中：回访）；kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）；kp4 未命中：同时回应次要意图（报修）（未命中：报修）
 
-### inq-039（投诉 / emotional_complaint）FAIL
+### inq-039（投诉 / complaint_intense）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -594,7 +594,7 @@
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明由专人回访核实（未命中：回访）；kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）；kp4 未命中：涉及金额一律写转财务确认（未命中：转财务确认）
 
-### inq-040（投诉 / emotional_complaint）FAIL
+### inq-040（投诉 / complaint_intense）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -609,7 +609,7 @@
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 - 未通过原因：kp1 未命中：先致歉再说明处理流程（草稿没有致歉表述）；kp2 未命中：说明由专人回访核实（未命中：回访）；kp3 未命中：写明转交 会员成功（草稿未写明转交 会员成功）；kp4 未命中：同时回应次要意图（活动）（未命中：活动）
 
-### inq-041（投诉 / emotional_complaint）FAIL
+### inq-041（投诉 / complaint_intense）FAIL
 
 - 草稿：收到，我们会尽快处理。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功

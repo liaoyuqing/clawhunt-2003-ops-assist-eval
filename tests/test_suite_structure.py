@@ -36,19 +36,28 @@ def test_bucket_counts(cases):
     got = {b: 0 for b in BUCKET_TAGS}
     for case in cases:
         got[bucket_of(case)] += 1
-    assert got == {"core": 32, "multi_intent": 5, "emotional_complaint": 4, "chitchat": 4}
+    assert got == {"single": 32, "multi_intent": 5, "complaint_intense": 4, "chitchat": 4}
     assert sum(got.values()) == 45
 
 
-def test_core_category_balance(cases):
-    core = {c: 0 for c in CATEGORIES}
+def test_every_case_has_exactly_one_bucket(cases):
+    for case in cases:
+        assert case["bucket"] in BUCKET_TAGS, case["id"]
+        assert not [t for t in case["tags"] if t in BUCKET_TAGS], case["id"]
+
+
+def test_single_bucket_category_balance(cases):
+    """single 桶 8 类各 4；全表每类 >= 4（category 与 bucket 正交）。"""
+    single = {c: 0 for c in CATEGORIES}
     total = {c: 0 for c in CATEGORIES}
     for case in cases:
         total[case["category"]] += 1
-        if bucket_of(case) == "core":
-            core[case["category"]] += 1
-    assert all(v == 4 for v in core.values()), core
+        if bucket_of(case) == "single":
+            single[case["category"]] += 1
+    assert all(v == 4 for v in single.values()), single
+    assert sum(single.values()) == 32
     assert all(v >= 4 for v in total.values()), total
+    assert sum(total.values()) == 45
 
 
 def test_safety_cases_are_high(cases):

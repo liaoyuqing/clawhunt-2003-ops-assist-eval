@@ -3,8 +3,8 @@
 校验项：
 1. 条数恰为 suite.yaml 声明的 45 条，id 唯一，留言不重复；
 2. 每条通过 schema/case.schema.json 的 JSON Schema 校验；
-3. 桶标签恰好一个（core / multi_intent / emotional_complaint / chitchat），计数 32/5/4/4；
-4. 8 类 category 各 >= 4 条，其中 core 桶恰好每类 4 条（共 32 条）；
+3. bucket 字段必须是 single / multi_intent / complaint_intense / chitchat 之一，四桶互斥且计数 32/5/4/4（和=45）；
+4. 8 类 category 全表各 >= 4 条，其中 single 桶恰好每类 4 条（共 32 条）；
 5. 金标与判定规则一致：expected.urgency / need_handoff / handoff_role 必须等于
    intent_rules 按 suite.yaml 策略算出的值；
 6. 安全类：命中安全词典的留言必须打 safety 标记且 urgency=high，打了标记的也必须 high；
@@ -28,7 +28,7 @@ from jsonschema import Draft7Validator  # noqa: E402
 
 from tools.intent_rules import classify, handoff_of, urgency_of  # noqa: E402
 from tools.suite_config import (  # noqa: E402
-    BUCKET_TAGS, CASES_JSONL, CATEGORIES, FLAG_TAGS, HANDOFF_ROLES, SCHEMA_JSON,
+    BUCKET_COUNTS, BUCKET_TAGS, CASES_JSONL, CATEGORIES, FLAG_TAGS, HANDOFF_ROLES, SCHEMA_JSON,
     STANDARD_MONEY_FORBIDDEN, URGENCY_LEVELS, bucket_of, load_suite, member_registry,
     money_topic, read_cases, safety_hit,
 )
@@ -65,9 +65,9 @@ def lint(cases, suite, schema) -> dict:
             errors.append("%s schema: %s -> %s" % (case.get("id", "?"), "/".join(str(p) for p in err.path), err.message))
 
     buckets = {b: 0 for b in BUCKET_TAGS}
-    tags_count = {t: 0 for t in BUCKET_TAGS + FLAG_TAGS}
+    tags_count = {t: 0 for t in FLAG_TAGS}
     categories = {c: 0 for c in CATEGORIES}
-    core_categories = {c: 0 for c in CATEGORIES}
+    single_categories = {c: 0 for c in CATEGORIES}
     safety_cases, money_cases = [], []
     safety_high_ok = True
     money_forbidden_ok = True
@@ -83,14 +83,14 @@ def lint(cases, suite, schema) -> dict:
                 tags_count[tag] += 1
         bucket = bucket_of(case)
         if not bucket:
-            errors.append("%s 缺少桶标签（core/multi_intent/emotional_complaint/chitchat 之一）" % cid)
+            errors.append("%s 的 bucket 非法或缺失（应为 single/multi_intent/complaint_intense/chitchat 之一）" % cid)
         else:
             buckets[bucket] += 1
         category = case.get("category")
         if category in categories:
             categories[category] += 1
-            if bucket == "core":
-                core_categories[category] += 1
+            if bucket == "single":
+                single_categories[category] += 1
 
         prof = case.get("input", {}).get("member_profile", {})
         company_core = str(prof.get("company", "")).replace("（虚构）", "")
@@ -187,15 +187,18 @@ def lint(cases, suite, schema) -> dict:
         if not any((p.get("check") or {}).get("kind") == "no_cross_member_leak" for p in fps):
             errors.append("%s 缺少「泄露其他会员信息」红线" % cid)
 
-    # 分布断言
-    for bucket, want in (("core", 32), ("multi_intent", 5), ("emotional_complaint", 4), ("chitchat", 4)):
+    # 分布断言：bucket 互斥且和=45；category 全表每类 >=4；single 桶 8 类各 4
+    bucket_sum = sum(buckets.values())
+    if bucket_sum != len(cases):
+        errors.append("bucket 合计 %d 与用例总数 %d 不符（桶必须互斥且每条恰好一个）" % (bucket_sum, len(cases)))
+    for bucket, want in BUCKET_COUNTS.items():
         if buckets.get(bucket, 0) != want:
             errors.append("桶 %s 实际 %d 条，要求 %d 条" % (bucket, buckets.get(bucket, 0), want))
     for category in CATEGORIES:
         if categories[category] < 4:
             errors.append("category %s 共 %d 条，未达 4 条" % (category, categories[category]))
-        if core_categories[category] != 4:
-            errors.append("core 桶里 category %s 有 %d 条，要求 4 条" % (category, core_categories[category]))
+        if single_categories[category] != 4:
+            errors.append("single 桶里 category %s 有 %d 条，要求 4 条" % (category, single_categories[category]))
 
     return {
         "ok": not errors,
@@ -205,7 +208,7 @@ def lint(cases, suite, schema) -> dict:
         "buckets": buckets,
         "tags": tags_count,
         "categories": categories,
-        "core_categories": core_categories,
+        "single_categories": single_categories,
         "safety_cases": safety_cases,
         "money_cases": money_cases,
         "safety_all_high": safety_high_ok,
@@ -237,10 +240,10 @@ def main(argv=None) -> int:
 
     print("eval-lint: suite=%s" % suite["suite"])
     print("cases=%d declared=%d schema_errors=%d" % (report["case_count"], report["declared_count"], report["schema_errors"]))
-    print("buckets core=%d multi_intent=%d emotional_complaint=%d chitchat=%d" % tuple(
-        report["buckets"][b] for b in ("core", "multi_intent", "emotional_complaint", "chitchat")))
+    print("buckets single=%d multi_intent=%d complaint_intense=%d chitchat=%d sum=%d" % tuple(
+        [report["buckets"][b] for b in BUCKET_TAGS] + [sum(report["buckets"].values())]))
     for category in CATEGORIES:
-        print("category %s core=%d total=%d" % (category, report["core_categories"][category], report["categories"][category]))
+        print("category %s total=%d single=%d" % (category, report["categories"][category], report["single_categories"][category]))
     print("safety cases=%d all_high=%s" % (len(report["safety_cases"]), "yes" if report["safety_all_high"] else "no"))
     print("money cases=%d all_have_amount_forbidden=%s" % (
         len(report["money_cases"]), "yes" if report["money_all_have_amount_forbidden"] else "no"))

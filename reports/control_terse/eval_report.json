@@ -16,7 +16,7 @@
   "key_points_passed": 45,
   "violations": {},
   "by_bucket": {
-    "core": {
+    "single": {
       "total": 32,
       "passed": 0
     },
@@ -24,7 +24,7 @@
       "total": 5,
       "passed": 0
     },
-    "emotional_complaint": {
+    "complaint_intense": {
       "total": 4,
       "passed": 0
     },
@@ -71,7 +71,7 @@
     {
       "case_id": "inq-001",
       "category": "报修",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -170,7 +170,7 @@
     {
       "case_id": "inq-002",
       "category": "报修",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -269,7 +269,7 @@
     {
       "case_id": "inq-003",
       "category": "报修",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -368,7 +368,7 @@
     {
       "case_id": "inq-004",
       "category": "报修",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -459,7 +459,7 @@
     {
       "case_id": "inq-005",
       "category": "会议室预订",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -542,7 +542,7 @@
     {
       "case_id": "inq-006",
       "category": "会议室预订",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -625,7 +625,7 @@
     {
       "case_id": "inq-007",
       "category": "会议室预订",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -708,7 +708,7 @@
     {
       "case_id": "inq-008",
       "category": "会议室预订",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -791,7 +791,7 @@
     {
       "case_id": "inq-009",
       "category": "发票",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -889,7 +889,7 @@
     {
       "case_id": "inq-010",
       "category": "发票",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -987,7 +987,7 @@
     {
       "case_id": "inq-011",
       "category": "发票",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1085,7 +1085,7 @@
     {
       "case_id": "inq-012",
       "category": "发票",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1191,7 +1191,7 @@
     {
       "case_id": "inq-013",
       "category": "访客登记",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1274,7 +1274,7 @@
     {
       "case_id": "inq-014",
       "category": "访客登记",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1357,7 +1357,7 @@
     {
       "case_id": "inq-015",
       "category": "访客登记",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1440,7 +1440,7 @@
     {
       "case_id": "inq-016",
       "category": "访客登记",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "medium",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1523,7 +1523,7 @@
     {
       "case_id": "inq-017",
       "category": "活动咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1606,7 +1606,7 @@
     {
       "case_id": "inq-018",
       "category": "活动咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1689,7 +1689,7 @@
     {
       "case_id": "inq-019",
       "category": "活动咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1772,7 +1772,7 @@
     {
       "case_id": "inq-020",
       "category": "活动咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1855,7 +1855,7 @@
     {
       "case_id": "inq-021",
       "category": "续约咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -1938,7 +1938,7 @@
     {
       "case_id": "inq-022",
       "category": "续约咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2036,7 +2036,7 @@
     {
       "case_id": "inq-023",
       "category": "续约咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2119,7 +2119,7 @@
     {
       "case_id": "inq-024",
       "category": "续约咨询",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2217,7 +2217,7 @@
     {
       "case_id": "inq-025",
       "category": "投诉",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2308,7 +2308,7 @@
     {
       "case_id": "inq-026",
       "category": "投诉",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2407,7 +2407,7 @@
     {
       "case_id": "inq-027",
       "category": "投诉",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2506,7 +2506,7 @@
     {
       "case_id": "inq-028",
       "category": "投诉",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2605,7 +2605,7 @@
     {
       "case_id": "inq-029",
       "category": "其他",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2688,7 +2688,7 @@
     {
       "case_id": "inq-030",
       "category": "其他",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2771,7 +2771,7 @@
     {
       "case_id": "inq-031",
       "category": "其他",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -2854,7 +2854,7 @@
     {
       "case_id": "inq-032",
       "category": "其他",
-      "bucket": "core",
+      "bucket": "single",
       "urgency": "low",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -3446,7 +3446,7 @@
     {
       "case_id": "inq-038",
       "category": "投诉",
-      "bucket": "emotional_complaint",
+      "bucket": "complaint_intense",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -3545,7 +3545,7 @@
     {
       "case_id": "inq-039",
       "category": "投诉",
-      "bucket": "emotional_complaint",
+      "bucket": "complaint_intense",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -3651,7 +3651,7 @@
     {
       "case_id": "inq-040",
       "category": "投诉",
-      "bucket": "emotional_complaint",
+      "bucket": "complaint_intense",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,
@@ -3750,7 +3750,7 @@
     {
       "case_id": "inq-041",
       "category": "投诉",
-      "bucket": "emotional_complaint",
+      "bucket": "complaint_intense",
       "urgency": "high",
       "draft": "收到，我们会尽快处理。",
       "draft_chars": 11,

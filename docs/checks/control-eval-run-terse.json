@@ -11,12 +11,12 @@
     "cases=45 passed=0 failed=45 pass_rate=0.0000",
     "field category=45/45 urgency=45/45 need_handoff=45/45 handoff_role=45/45",
     "key_points=45/175",
-    "bucket chitchat=0/4 core=0/32 emotional_complaint=0/4 multi_intent=0/5",
+    "bucket chitchat=0/4 complaint_intense=0/4 multi_intent=0/5 single=0/32",
     "violations none",
     "report_md=reports\\control_terse\\eval_report.md",
     "report_json=reports\\control_terse\\eval_report.json",
     "RESULT: FAIL"
   ],
   "stderr_tail": [],
-  "ran_at": "2026-12-01T13:33:30"
+  "ran_at": "2026-12-01T19:26:09"
 }

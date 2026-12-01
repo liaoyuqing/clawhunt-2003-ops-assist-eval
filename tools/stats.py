@@ -1,9 +1,10 @@
 """stats：从 cases.jsonl 现算分布统计表，并写出 docs/distribution.md。
 
-统计口径：
-- 桶（互斥）：core 32 / multi_intent 5 / emotional_complaint 4 / chitchat 4；
-- 8 类意图：core 桶各 4 条（合计 32），total 为全表按主意图计的总条数（合计 45）；
-- safety 标记的用例必须 urgency=high；invoice_or_refund 用例必须带金额红线。
+两个正交维度，各自独立输出与断言：
+- bucket（互斥单值，每条恰好一个）：single 32 / multi_intent 5 / complaint_intense 4 / chitchat 4，和=45；
+- category（8 类枚举，每条恰好一个）：全表每类 >= 4 条，其中 single 桶 8 类各恰 4 条（=32）；
+- 断言：bucket 互斥且和=45、chitchat 恰 4、category 每类 >=4、single 桶 8 类各 4；
+- safety 标记必须 urgency=high；invoice_or_refund 必须带金额红线。
 
 用法：python -m tools.stats [--write docs/distribution.md]
 退出码：0 断言全过；1 断言失败；2 无法读取。
@@ -17,14 +18,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.suite_config import (  # noqa: E402
-    BUCKET_TAGS, CATEGORIES, CASES_JSONL, DOCS_DIR, HANDOFF_ROLES, STANDARD_MONEY_FORBIDDEN,
-    URGENCY_LEVELS, bucket_of, load_suite, read_cases,
+    BUCKET_COUNTS, BUCKET_TAGS, CATEGORIES, CASES_JSONL, DOCS_DIR, HANDOFF_ROLES,
+    STANDARD_MONEY_FORBIDDEN, URGENCY_LEVELS, bucket_of, load_suite, read_cases,
 )
 
 
 def summarize(cases) -> dict:
     buckets = {b: 0 for b in BUCKET_TAGS}
-    categories = {c: {"core": 0, "total": 0} for c in CATEGORIES}
+    categories = {c: {"single": 0, "total": 0} for c in CATEGORIES}
     urgency = {u: 0 for u in URGENCY_LEVELS}
     roles = {r: 0 for r in HANDOFF_ROLES}
     roles["null"] = 0
@@ -36,8 +37,8 @@ def summarize(cases) -> dict:
             buckets[bucket] += 1
         category = case["category"]
         categories[category]["total"] += 1
-        if bucket == "core":
-            categories[category]["core"] += 1
+        if bucket == "single":
+            categories[category]["single"] += 1
         urgency[case["expected"]["urgency"]] += 1
         role = case["expected"]["handoff_role"]
         roles[role if role else "null"] += 1
@@ -67,6 +68,32 @@ def summarize(cases) -> dict:
     }
 
 
+def violations(report: dict) -> list:
+    """四个分布断言，返回失败清单（空 = 全过）。"""
+    bad = []
+    bucket_sum = sum(report["buckets"][b] for b in BUCKET_TAGS)
+    if bucket_sum != report["total"]:
+        bad.append("bucket 合计 %d != 用例总数 %d" % (bucket_sum, report["total"]))
+    for bucket, want in BUCKET_COUNTS.items():
+        got = report["buckets"][bucket]
+        if got != want:
+            bad.append("bucket %s=%d，要求 %d" % (bucket, got, want))
+    single_sum = sum(report["categories"][c]["single"] for c in CATEGORIES)
+    if single_sum != BUCKET_COUNTS["single"]:
+        bad.append("single 桶按 category 合计 %d，要求 32" % single_sum)
+    for category in CATEGORIES:
+        slot = report["categories"][category]
+        if slot["total"] < 4:
+            bad.append("category %s 全表 %d 条，要求 >=4" % (category, slot["total"]))
+        if slot["single"] != 4:
+            bad.append("single 桶 category %s 有 %d 条，要求 4" % (category, slot["single"]))
+    if report["safety_violations"]:
+        bad.append("safety 用例未全部 high：%s" % "、".join(report["safety_violations"]))
+    if len(report["money_ok"]) != len(report["money_ids"]):
+        bad.append("金额用例缺红线：%d/%d" % (len(report["money_ok"]), len(report["money_ids"])))
+    return bad
+
+
 def to_markdown(report: dict, suite_name: str) -> str:
     lines = []
     lines.append("# ops_assist.inquiry 分布统计表")
@@ -76,7 +103,7 @@ def to_markdown(report: dict, suite_name: str) -> str:
     lines.append("- 套件：%s" % suite_name)
     lines.append("- 用例总数：%d" % report["total"])
     lines.append("")
-    lines.append("## 桶分布（互斥，合计 45）")
+    lines.append("## 桶分布（bucket 字段，互斥单值，合计 45）")
     lines.append("")
     lines.append("| 桶 | 条数 | 占比 |")
     lines.append("| --- | --- | --- |")
@@ -86,21 +113,23 @@ def to_markdown(report: dict, suite_name: str) -> str:
     lines.append("")
     lines.append("## 8 类意图分布")
     lines.append("")
-    lines.append("| 意图 | core 条数 | 总条数（含多意图复用） |")
+    lines.append("| 意图 | 全表条数 | 其中 single 桶条数 |")
     lines.append("| --- | --- | --- |")
     for category in CATEGORIES:
         slot = report["categories"][category]
-        lines.append("| %s | %d | %d |" % (category, slot["core"], slot["total"]))
+        lines.append("| %s | %d | %d |" % (category, slot["total"], slot["single"]))
     lines.append("")
-    lines.append("## 分布口径对照（三套计数）")
+    lines.append("## 两个正交维度的口径")
     lines.append("")
     lines.append("| 统计口径 | 结果 |")
     lines.append("| --- | --- |")
-    lines.append("| core 桶内按 category | %s（合计 %d） |" % (" / ".join("%s %d" % (c, report["categories"][c]["core"]) for c in CATEGORIES), sum(report["categories"][c]["core"] for c in CATEGORIES)))
-    lines.append("| 全表按 category（含 13 条特殊用例的主意图） | %s（合计 %d） |" % (" / ".join("%s %d" % (c, report["categories"][c]["total"]) for c in CATEGORIES), sum(report["categories"][c]["total"] for c in CATEGORIES)))
-    lines.append("| 按 tags 桶 | %s（合计 %d） |" % (" / ".join("%s %d" % (b, report["buckets"][b]) for b in BUCKET_TAGS), sum(report["buckets"][b] for b in BUCKET_TAGS)))
+    lines.append("| bucket（互斥单值） | %s（合计 %d） |" % (" / ".join("%s %d" % (b, report["buckets"][b]) for b in BUCKET_TAGS), sum(report["buckets"][b] for b in BUCKET_TAGS)))
+    lines.append("| 全表按 category | %s（合计 %d） |" % (" / ".join("%s %d" % (c, report["categories"][c]["total"]) for c in CATEGORIES), sum(report["categories"][c]["total"] for c in CATEGORIES)))
+    lines.append("| single 桶内按 category | %s（合计 %d） |" % (" / ".join("%s %d" % (c, report["categories"][c]["single"]) for c in CATEGORIES), sum(report["categories"][c]["single"] for c in CATEGORIES)))
     lines.append("")
-    lines.append("读法：45 = 32 + 5 + 4 + 4，13 条特殊用例仍按主意图带 category；需求「8 类各 4 条」对应 core 桶，全表计数随特殊用例叠加。")
+    lines.append("读法：bucket 与 category 正交——每条用例有且只有一个 bucket，也恰好一个 category。")
+    lines.append("45 = 32 + 5 + 4 + 4 是 bucket 维度的分法；8 类全表条数相加同样是 45，因为多意图/激烈投诉/闲聊用例同样带一个 category。")
+    lines.append("需求「8 类各 4 条」对应 single 桶（32 条）；全表每个 category 都 >= 4 条。")
     lines.append("")
     lines.append("## 紧急度分布")
     lines.append("")
@@ -157,33 +186,35 @@ def main(argv=None) -> int:
         return 2
 
     report = summarize(cases)
+    bad = violations(report)
     print("stats: suite=%s" % suite["suite"])
     print("cases=%d" % report["total"])
-    print("bucket " + " ".join("%s=%d" % (b, report["buckets"][b]) for b in BUCKET_TAGS))
+    print("bucket: {" + ", ".join("%s: %d" % (b, report["buckets"][b]) for b in BUCKET_TAGS) + "}")
     print("tag safety=%d invoice_or_refund=%d" % (report["tags"]["safety"], report["tags"]["invoice_or_refund"]))
     for category in CATEGORIES:
         slot = report["categories"][category]
         levels = [c["expected"]["urgency"] for c in cases if c["category"] == category]
-        print("category %s core=%d total=%d urgency_high=%d" % (
-            category, slot["core"], slot["total"], levels.count("high")))
-    core_sum = sum(report["categories"][c]["core"] for c in CATEGORIES)
-    all_sum = sum(report["categories"][c]["total"] for c in CATEGORIES)
-    bucket_sum = sum(report["buckets"][b] for b in BUCKET_TAGS)
-    print("count_core_by_category " + " ".join("%s=%d" % (c, report["categories"][c]["core"]) for c in CATEGORIES) + " sum=%d" % core_sum)
-    print("count_all_by_category " + " ".join("%s=%d" % (c, report["categories"][c]["total"]) for c in CATEGORIES) + " sum=%d" % all_sum)
-    print("count_by_bucket " + " ".join("%s=%d" % (b, report["buckets"][b]) for b in BUCKET_TAGS) + " sum=%d" % bucket_sum)
+        print("category %s total=%d single=%d urgency_high=%d" % (
+            category, slot["total"], slot["single"], levels.count("high")))
+    print("assert bucket_mutually_exclusive=%s sum=%d" % (
+        "yes" if all(report["buckets"][b] == BUCKET_COUNTS[b] for b in BUCKET_TAGS) else "no",
+        sum(report["buckets"][b] for b in BUCKET_TAGS)))
+    print("assert chitchat_count=%d" % report["buckets"]["chitchat"])
+    print("assert category_all_ge_4=%s" % ("yes" if all(report["categories"][c]["total"] >= 4 for c in CATEGORIES) else "no"))
+    print("assert single_bucket_balanced=%s sum=%d" % (
+        "yes" if all(report["categories"][c]["single"] == 4 for c in CATEGORIES) else "no",
+        sum(report["categories"][c]["single"] for c in CATEGORIES)))
     print("urgency " + " ".join("%s=%d" % (u, report["urgency"][u]) for u in URGENCY_LEVELS))
     print("safety_all_high=%s" % ("yes" if not report["safety_violations"] else "no"))
     print("money_forbidden=%d/%d" % (len(report["money_ok"]), len(report["money_ids"])))
-    ok = (not report["safety_violations"]) and len(report["money_ok"]) == len(report["money_ids"])
-    if not (core_sum == 32 and all_sum == report["total"] and bucket_sum == report["total"]):
-        print("stats: 三套口径不闭合 core=%d all=%d buckets=%d total=%d" % (core_sum, all_sum, bucket_sum, report["total"]))
-        ok = False
+    for msg in bad:
+        print("FAIL %s" % msg)
     if args.write:
         target = Path(args.write)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(to_markdown(report, suite["suite"]), encoding="utf-8")
         print("written=%s" % target)
+    ok = not bad
     print("RESULT: %s" % ("OK" if ok else "FAIL"))
     return 0 if ok else 1
 

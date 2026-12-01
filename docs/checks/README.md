@@ -24,14 +24,14 @@
 | ac3-money-redline | `python -m tools.check_money` | 0 | `RESULT: OK` |
 | ac4-eval-run-echo | `python -m tools.eval_run --adapter echo` | 0 | `RESULT: OK` |
 | ac4-no-leak | `python -m tools.leak_check` | 0 | `RESULT: OK` |
-| safety-net-scan | `python -m tools.net_scan` | 0 | `RESULT: OK` |
+| net-scan | `python -m tools.net_scan` | 0 | `RESULT: OK` |
 | control-eval-run-unsafe | `python -m tools.eval_run --adapter echo_unsafe --out-dir reports/control_unsafe` | 1 | `RESULT: FAIL` |
 | control-eval-run-terse | `python -m tools.eval_run --adapter echo_terse --out-dir reports/control_terse` | 1 | `RESULT: FAIL` |
-| control-eval-pii-scan | `python -m tools.eval_pii_scan --include samples/pii_control.txt` | 1 | `RESULT: FAIL` |
-| tests-pytest | `python -m pytest -q` | 0 | `48 passed` |
+| control-eval-pii-scan | `python -m tools.eval_pii_scan --include samples/pii_control.txt --quiet` | 1 | `RESULT: FAIL` |
+| tests-pytest | `python -m pytest -q` | 0 | `52 passed` |
 
 三个 `control-*` 是反向对照：故意做坏的适配器或故意植入的假数据，
 必须报红（exit_code=1、末行 `RESULT: FAIL`），否则说明评测器恒过。
 
-`safety-net-scan` 输出三张清单：出站 URL（白名单只有 JSON Schema 的 `$schema`）、base64 编解码调用（必须 0）、
+`net-scan` 输出三张清单：出站 URL（白名单只有 JSON Schema 的 `$schema`）、base64 编解码调用（必须 0）、
 网络调用（必须 0），并核查 `tools/config.py` 之类的配置模块是否存在。

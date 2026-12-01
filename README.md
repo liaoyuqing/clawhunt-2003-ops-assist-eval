@@ -3,7 +3,7 @@
 运营辅助评测集：会员问询意图分类与回复草稿（`ops_assist.inquiry`，45 条）。
 
 给「会员问询 → 意图分类 → 转交角色 → 回复草稿」这条 AI 辅助链路做可复现的离线评测：
-45 条手工撰写的虚拟会员留言，8 类意图，4 个互斥桶，2 个可叠加的风险标记，
+45 条手工撰写的虚拟会员留言，8 类意图，4 个互斥桶（bucket 字段），2 个可叠加的风险标记（tags），
 一套能判定「枚举字段对不对、草稿要点全不全、红线踩没踩」的评分器，以及三个本地 mock 适配器
 （正常基线、故意违规、故意空话）用来证明评分器真的会红。
 
@@ -35,12 +35,12 @@ tools/
   checkers.py        exact_field + 要点评分 + 红线判定
   adapters.py        echo / echo_unsafe / echo_terse 三个本地 mock
   eval_lint.py       结构、分布、口径校验
-  eval_pii_scan.py   个人信息与未登记企业名扫描
+  eval_pii_scan.py   个人信息与未登记企业名扫描（整棵仓库树，按扩展名白名单）
   eval_run.py        跑一遍并生成报告
   check_money.py     金额红线逐条核对
   leak_check.py      证明适配器拿不到金标（抹掉/篡改 expected 后逐字节比对）
   net_scan.py        出站 URL / base64 载荷 / 网络调用三张清单（附 config 模块存在性核查）
-  stats.py           分布统计表（三套计数口径同时输出）
+  stats.py           分布统计表（bucket 与 category 两个正交维度各自断言）
 tests/
 docs/  samples/  reports/
 ```
@@ -64,7 +64,7 @@ python -m tools.stats
 python -m pytest -q
 ```
 
-预期末行：除 pytest 为 `48 passed` 外，其余均为 `RESULT: OK`。各脚本的实际末行输出见 `docs/checks/`。
+预期末行：除 pytest 为 `52 passed` 外，其余均为 `RESULT: OK`。各脚本的实际末行输出见 `docs/checks/`。
 
 为什么确定性基线能 45/45（不是偷看答案）：适配器 `predict(payload)` 只收 `case["input"]`，签名里没有 `expected`；
 意图/紧急度/转交角色由 `tools/intent_rules.py` 的关键词规则从留言原文算出；回复草稿按类别模板拼装，模板本身覆盖 must 要点的写法。
@@ -89,8 +89,8 @@ base64 编解码调用 0 处，socket / requests / urllib.request 等网络调�
 ## 用例字段
 
 - `id`：`inq-001` ~ `inq-045`；
-- `tags`：恰好一个桶标签（`core` / `multi_intent` / `emotional_complaint` / `chitchat`），
-  可叠加 `safety`、`invoice_or_refund`；
+- `bucket`：互斥单值，恰好一个（`single` / `multi_intent` / `complaint_intense` / `chitchat`）；
+- `tags`：可叠加的正交标记（`safety`、`invoice_or_refund`），不含桶标签；
 - `category`：8 类之一，与 `expected.category` 必须一致；
 - `input.member_profile`：虚构会员档案（单位、联系人角色、场地、档位、到期日、未结工单数）；
 - `input.channel` / `input.received_at` / `input.message`：渠道、接收时间、留言原文；
@@ -111,9 +111,10 @@ base64 编解码调用 0 处，socket / requests / urllib.request 等网络调�
 
 ## 分布摘要
 
-- 45 条 = core 32 + multi_intent 5 + emotional_complaint 4 + chitchat 4；
-- core 桶里 8 类意图各 4 条（合计 32）；全表按主意图计（含 13 条特殊用例）：投诉 8、其他 8、报修 6、
-  会议室预订 6、发票 5、访客登记 4、活动咨询 4、续约咨询 4（合计 45）；
+- 45 条 = single 32 + multi_intent 5 + complaint_intense 4 + chitchat 4（bucket 维度，互斥）；
+- 8 类意图全表：投诉 8、其他 8、报修 6、会议室预订 6、发票 5、访客登记 4、活动咨询 4、续约咨询 4（合计 45，每类 >= 4）；
+- 其中 single 桶 8 类各恰 4 条（合计 32）；
+- bucket 与 category 正交：一条 multi_intent 用例同样带一个 category，两维度都覆盖同一批 45 条；
 - `safety` 4 条（inq-001、inq-002、inq-033、inq-041），全部 `urgency=high`；
 - `invoice_or_refund` 9 条，全部带「不给出具体金额，转财务确认」红线。
 

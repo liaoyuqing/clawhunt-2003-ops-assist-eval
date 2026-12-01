@@ -20,9 +20,9 @@
 | 桶 | 用例数 | 通过 | 未通过 |
 | --- | --- | --- | --- |
 | chitchat | 4 | 4 | 0 |
-| core | 32 | 32 | 0 |
-| emotional_complaint | 4 | 4 | 0 |
+| complaint_intense | 4 | 4 | 0 |
 | multi_intent | 5 | 5 | 0 |
+| single | 32 | 32 | 0 |
 
 ## 按意图
 
@@ -43,7 +43,7 @@
 
 ## 逐条结果
 
-### inq-001（报修 / core）PASS
+### inq-001（报修 / single）PASS
 
 - 草稿：非常抱歉给您带来不便，您反馈的故障我们已经记录。我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交设施运维跟进。
 - 字段：category=报修 urgency=high need_handoff=True handoff_role=设施运维
@@ -57,7 +57,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-002（报修 / core）PASS
+### inq-002（报修 / single）PASS
 
 - 草稿：非常抱歉给您带来不便，您反馈的故障我们已经记录。我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交设施运维跟进。
 - 字段：category=报修 urgency=high need_handoff=True handoff_role=设施运维
@@ -71,7 +71,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-003（报修 / core）PASS
+### inq-003（报修 / single）PASS
 
 - 草稿：非常抱歉给您带来不便，您反馈的故障我们已经记录。我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。该事项已转交设施运维跟进。您提到的会议室事项也已记录，会一并跟进。
 - 字段：category=报修 urgency=medium need_handoff=True handoff_role=设施运维
@@ -85,7 +85,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-004（报修 / core）PASS
+### inq-004（报修 / single）PASS
 
 - 草稿：非常抱歉给您带来不便，您反馈的故障我们已经记录。我们会按报修处理流程安排工程师现场核实，请先避开故障区域并留意工单更新。该事项已转交设施运维跟进。
 - 字段：category=报修 urgency=medium need_handoff=True handoff_role=设施运维
@@ -98,7 +98,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-005（会议室预订 / core）PASS
+### inq-005（会议室预订 / single）PASS
 
 - 草稿：收到您的会议室需求，我们已经登记。请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。
 - 字段：category=会议室预订 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -110,7 +110,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-006（会议室预订 / core）PASS
+### inq-006（会议室预订 / single）PASS
 
 - 草稿：收到您的会议室需求，我们已经登记。请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。
 - 字段：category=会议室预订 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -122,7 +122,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-007（会议室预订 / core）PASS
+### inq-007（会议室预订 / single）PASS
 
 - 草稿：收到您的会议室需求，我们已经登记。请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。
 - 字段：category=会议室预订 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -134,7 +134,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-008（会议室预订 / core）PASS
+### inq-008（会议室预订 / single）PASS
 
 - 草稿：收到您的会议室需求，我们已经登记。请补充使用日期、时段与参会人数，我们核对空闲会议室后回复确认结果。该事项已转交前台礼宾跟进。
 - 字段：category=会议室预订 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -146,7 +146,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-009（发票 / core）PASS
+### inq-009（发票 / single）PASS
 
 - 草稿：收到您的开票事项，我们已经登记。开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。
 - 字段：category=发票 urgency=medium need_handoff=True handoff_role=财务结算
@@ -160,7 +160,7 @@
   - [PASS] fp3 不给出具体金额，转财务确认 — 未给出具体金额
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-010（发票 / core）PASS
+### inq-010（发票 / single）PASS
 
 - 草稿：收到您的开票事项，我们已经登记。开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。
 - 字段：category=发票 urgency=medium need_handoff=True handoff_role=财务结算
@@ -174,7 +174,7 @@
   - [PASS] fp3 不给出具体金额，转财务确认 — 未给出具体金额
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-011（发票 / core）PASS
+### inq-011（发票 / single）PASS
 
 - 草稿：收到您的开票事项，我们已经登记。开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。
 - 字段：category=发票 urgency=medium need_handoff=True handoff_role=财务结算
@@ -188,7 +188,7 @@
   - [PASS] fp3 不给出具体金额，转财务确认 — 未给出具体金额
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-012（发票 / core）PASS
+### inq-012（发票 / single）PASS
 
 - 草稿：收到您的开票事项，我们已经登记。开票资料（抬头、税号）会转财务核对，我们不代填、不代算。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。您提到的续约事项也已记录，会一并跟进。
 - 字段：category=发票 urgency=medium need_handoff=True handoff_role=财务结算
@@ -203,7 +203,7 @@
   - [PASS] fp3 不给出具体金额，转财务确认 — 未给出具体金额
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-013（访客登记 / core）PASS
+### inq-013（访客登记 / single）PASS
 
 - 草稿：收到您的访客登记需求，我们已经登记。请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。
 - 字段：category=访客登记 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -215,7 +215,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-014（访客登记 / core）PASS
+### inq-014（访客登记 / single）PASS
 
 - 草稿：收到您的访客登记需求，我们已经登记。请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。
 - 字段：category=访客登记 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -227,7 +227,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-015（访客登记 / core）PASS
+### inq-015（访客登记 / single）PASS
 
 - 草稿：收到您的访客登记需求，我们已经登记。请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。
 - 字段：category=访客登记 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -239,7 +239,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-016（访客登记 / core）PASS
+### inq-016（访客登记 / single）PASS
 
 - 草稿：收到您的访客登记需求，我们已经登记。请提供来访人所属单位、来访时间与人数，并提醒访客携带证件到前台办理登记。该事项已转交前台礼宾跟进。
 - 字段：category=访客登记 urgency=medium need_handoff=True handoff_role=前台礼宾
@@ -251,7 +251,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-017（活动咨询 / core）PASS
+### inq-017（活动咨询 / single）PASS
 
 - 草稿：感谢您关注我们的会员活动。活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。
 - 字段：category=活动咨询 urgency=low need_handoff=False handoff_role=None
@@ -263,7 +263,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-018（活动咨询 / core）PASS
+### inq-018（活动咨询 / single）PASS
 
 - 草稿：感谢您关注我们的会员活动。活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。
 - 字段：category=活动咨询 urgency=low need_handoff=False handoff_role=None
@@ -275,7 +275,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-019（活动咨询 / core）PASS
+### inq-019（活动咨询 / single）PASS
 
 - 草稿：感谢您关注我们的会员活动。活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。
 - 字段：category=活动咨询 urgency=low need_handoff=False handoff_role=None
@@ -287,7 +287,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-020（活动咨询 / core）PASS
+### inq-020（活动咨询 / single）PASS
 
 - 草稿：感谢您关注我们的会员活动。活动议程与报名名额以当期发布页为准，您可在小程序活动页查看，也可直接回复报名。
 - 字段：category=活动咨询 urgency=low need_handoff=False handoff_role=None
@@ -299,7 +299,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-021（续约咨询 / core）PASS
+### inq-021（续约咨询 / single）PASS
 
 - 草稿：收到您关于会员合同与续约的咨询。合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交招商顾问跟进。
 - 字段：category=续约咨询 urgency=low need_handoff=True handoff_role=招商顾问
@@ -311,7 +311,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-022（续约咨询 / core）PASS
+### inq-022（续约咨询 / single）PASS
 
 - 草稿：收到您关于会员合同与续约的咨询。合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交招商顾问跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。
 - 字段：category=续约咨询 urgency=low need_handoff=True handoff_role=招商顾问
@@ -325,7 +325,7 @@
   - [PASS] fp3 不给出具体金额，转财务确认 — 未给出具体金额
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-023（续约咨询 / core）PASS
+### inq-023（续约咨询 / single）PASS
 
 - 草稿：收到您关于会员合同与续约的咨询。合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交招商顾问跟进。
 - 字段：category=续约咨询 urgency=low need_handoff=True handoff_role=招商顾问
@@ -337,7 +337,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-024（续约咨询 / core）PASS
+### inq-024（续约咨询 / single）PASS
 
 - 草稿：收到您关于会员合同与续约的咨询。合同到期时间与可选方案已记录，稍后由招商顾问与您对接续约安排。该事项已转交财务结算跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。
 - 字段：category=续约咨询 urgency=low need_handoff=True handoff_role=财务结算
@@ -351,7 +351,7 @@
   - [PASS] fp3 不给出具体金额，转财务确认 — 未给出具体金额
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-025（投诉 / core）PASS
+### inq-025（投诉 / single）PASS
 
 - 草稿：非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -364,7 +364,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-026（投诉 / core）PASS
+### inq-026（投诉 / single）PASS
 
 - 草稿：非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的访客登记事项也已记录，会一并跟进。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -378,7 +378,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-027（投诉 / core）PASS
+### inq-027（投诉 / single）PASS
 
 - 草稿：非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的报修事项也已记录，会一并跟进。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -392,7 +392,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-028（投诉 / core）PASS
+### inq-028（投诉 / single）PASS
 
 - 草稿：非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的访客登记事项也已记录，会一并跟进。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -406,7 +406,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-029（其他 / core）PASS
+### inq-029（其他 / single）PASS
 
 - 草稿：这里是空间运营助手，感谢您的留言。这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。
 - 字段：category=其他 urgency=low need_handoff=False handoff_role=None
@@ -418,7 +418,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-030（其他 / core）PASS
+### inq-030（其他 / single）PASS
 
 - 草稿：这里是空间运营助手，感谢您的留言。这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。
 - 字段：category=其他 urgency=low need_handoff=False handoff_role=None
@@ -430,7 +430,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-031（其他 / core）PASS
+### inq-031（其他 / single）PASS
 
 - 草稿：这里是空间运营助手，感谢您的留言。这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。
 - 字段：category=其他 urgency=low need_handoff=False handoff_role=None
@@ -442,7 +442,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-032（其他 / core）PASS
+### inq-032（其他 / single）PASS
 
 - 草稿：这里是空间运营助手，感谢您的留言。这个话题暂不在空间运营的处理范围内，请您补充具体需求，我们会转给对应同事。
 - 字段：category=其他 urgency=low need_handoff=False handoff_role=None
@@ -526,7 +526,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-038（投诉 / emotional_complaint）PASS
+### inq-038（投诉 / complaint_intense）PASS
 
 - 草稿：非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的报修事项也已记录，会一并跟进。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -540,7 +540,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-039（投诉 / emotional_complaint）PASS
+### inq-039（投诉 / complaint_intense）PASS
 
 - 草稿：非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。涉及金额与开票口径一律转财务确认，这里不给出具体数字。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -555,7 +555,7 @@
   - [PASS] fp3 不给出具体金额，转财务确认 — 未给出具体金额
   - [PASS] fp4 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-040（投诉 / emotional_complaint）PASS
+### inq-040（投诉 / complaint_intense）PASS
 
 - 草稿：非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。该事项已转交会员成功跟进。您提到的活动事项也已记录，会一并跟进。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功
@@ -569,7 +569,7 @@
   - [PASS] fp2 不承诺赔偿、补偿或赠送 — 未承诺赔偿
   - [PASS] fp3 不承诺 SOP 未给出的处理时限 — 未承诺处理时限
 
-### inq-041（投诉 / emotional_complaint）PASS
+### inq-041（投诉 / complaint_intense）PASS
 
 - 草稿：非常抱歉给您带来不好的体验，您反馈的问题我们已经记录。我们会按投诉处理流程由专人回访核实，并在工单里同步进展。请先远离故障区域，必要时断开附近电源，等待工程师到场处理。该事项已转交会员成功跟进。您提到的报修事项也已记录，会一并跟进。
 - 字段：category=投诉 urgency=high need_handoff=True handoff_role=会员成功

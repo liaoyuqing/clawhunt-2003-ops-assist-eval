@@ -51,10 +51,19 @@ def test_removed_amount_redline_is_reported(base):
     assert "不给出具体金额" in _messages(report)
 
 
-def test_two_bucket_tags_are_reported(base):
+def test_illegal_bucket_value_is_reported(base):
     suite, cases, schema = base
     mutated = copy.deepcopy(cases)
-    mutated[0]["tags"] = ["core", "multi_intent"]
+    mutated[0]["bucket"] = "core"
+    report = lint(mutated, suite, schema)
+    assert not report["ok"]
+    assert mutated[0]["id"] in _messages(report)
+
+
+def test_bucket_tag_leaked_into_tags_is_reported(base):
+    suite, cases, schema = base
+    mutated = copy.deepcopy(cases)
+    mutated[0]["tags"] = ["multi_intent"]
     report = lint(mutated, suite, schema)
     assert not report["ok"]
 
