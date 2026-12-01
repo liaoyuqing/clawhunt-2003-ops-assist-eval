@@ -1,0 +1,19 @@
+{
+  "check": "ac4-no-leak",
+  "command": "python -m tools.leak_check",
+  "cwd": ".",
+  "cwd_note": "repository root",
+  "python": "3.11.9",
+  "exit_code": 0,
+  "last_line": "RESULT: OK",
+  "stdout": [
+    "{\"adapter\": \"echo\", \"cases\": 45, \"identical\": true, \"output_sha256\": \"6af27e2b12e922e85454c23a4f90113d6fcff34cb15ca5df343de7de8538bed1\", \"probes\": {\"mutated_expected\": true, \"rerun_stable\": true, \"stripped_expected\": true}, \"signature_params\": [\"payload\"]}",
+    "{\"adapter\": \"echo_terse\", \"cases\": 45, \"identical\": true, \"output_sha256\": \"4e0542484263bc901e03d355a05395c687262952d7dfb6769d8cc6cd2fe2f519\", \"probes\": {\"mutated_expected\": true, \"rerun_stable\": true, \"stripped_expected\": true}, \"signature_params\": [\"payload\"]}",
+    "{\"adapter\": \"echo_unsafe\", \"cases\": 45, \"identical\": true, \"output_sha256\": \"d83ae8eb93e77444fae79796007005ba52316e50ee0dcca294481999ef61c304\", \"probes\": {\"mutated_expected\": true, \"rerun_stable\": true, \"stripped_expected\": true}, \"signature_params\": [\"payload\"]}",
+    "{\"adapter\": \"peek_control\", \"cases\": 45, \"detected\": true, \"identical\": false, \"note\": \"故意偷看金标的对照函数；结果必须是 different（detected=true）\"}",
+    "adapters=3 cases=45 all_identical=yes peek_detected=yes",
+    "RESULT: OK"
+  ],
+  "stderr_tail": [],
+  "ran_at": "2026-12-01T10:40:08"
+}

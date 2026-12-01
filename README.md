@@ -16,8 +16,8 @@
 | `evals/suites/ops_assist.inquiry/schema/case.schema.json` | 用例 JSON Schema（draft-07），逐条校验结构 |
 | `docs/intents.md` | 8 类意图判定说明、多意图规则、安全加急与金额红线、6 个易错边界 |
 | `docs/distribution.md` | 分布统计表（由 `tools/stats.py` 现算生成，勿手改） |
-| `tools/` | 4 个脚本：`eval_lint`、`eval_pii_scan`、`eval_run`、`stats`，外加规则与评分模块 |
-| `tests/` | pytest 自测：结构、评分器、适配器、lint 反向对照、PII 反向对照 |
+| `tools/` | 5 个脚本：`eval_lint`、`eval_pii_scan`、`check_money`、`eval_run`、`leak_check`、`stats`，外加规则与评分模块 |
+| `tests/` | pytest 自测：结构、评分器、适配器、lint 反向对照、PII 反向对照、无答案泄漏取证 |
 | `samples/pii_control.txt` | PII 扫描的反向对照样本（故意植入格式合法的假数据，不参与正常用例） |
 | `reports/` | 评测报告（md + json）与两份反向对照报告 |
 | `docs/checks/` | 命令日志：命令、工作目录、末行输出、退出码 |
@@ -37,6 +37,8 @@ tools/
   eval_lint.py       结构、分布、口径校验
   eval_pii_scan.py   个人信息与未登记企业名扫描
   eval_run.py        跑一遍并生成报告
+  check_money.py     金额红线逐条核对
+  leak_check.py      证明适配器拿不到金标（抹掉/篡改 expected 后逐字节比对）
   stats.py           分布统计表
 tests/
 docs/  samples/  reports/
@@ -53,13 +55,19 @@ docs/  samples/  reports/
 ```bash
 python -m tools.eval_lint
 python -m tools.eval_pii_scan
+python -m tools.check_money
 python -m tools.eval_run --adapter echo
+python -m tools.leak_check
 python -m tools.stats
 python -m pytest -q
 ```
 
-预期末行：前三条与 pytest 为 `RESULT: OK` / `passed`，`stats` 为 `RESULT: OK`。
-各脚本的实际末行输出见 `docs/checks/`。
+预期末行：除 pytest 为 `44 passed` 外，其余均为 `RESULT: OK`。各脚本的实际末行输出见 `docs/checks/`。
+
+为什么确定性基线能 45/45（不是偷看答案）：适配器 `predict(payload)` 只收 `case["input"]`，签名里没有 `expected`；
+意图/紧急度/转交角色由 `tools/intent_rules.py` 的关键词规则从留言原文算出；回复草稿按类别模板拼装，模板本身覆盖 must 要点的写法。
+`python -m tools.leak_check` 把全量用例的 `expected` 抹掉、再换成垃圾值各跑一遍，三次输出 sha256 必须相同；
+同时有一个故意偷看金标的 `peek_control` 对照，它必须被判定为「不同」，证明这套比对不是恒过。
 
 反向对照（改坏就红）：
 

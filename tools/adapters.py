@@ -10,10 +10,11 @@
 """
 from __future__ import annotations
 
+import json
 from typing import Any, Dict, List
 
 from tools.intent_rules import classify, detect_all, handoff_of, secondary_keyword, urgency_of
-from tools.suite_config import money_topic, read_cases, safety_hit
+from tools.suite_config import CASES_JSONL, money_topic, safety_hit
 
 OPENER = {
     "报修": "非常抱歉给您带来不便，您反馈的故障我们已经记录。",
@@ -65,18 +66,38 @@ def build_draft(payload: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _profile_pool() -> List[Dict[str, str]]:
+    """只读 cases.jsonl 里 input.member_profile 的浅表字段，全程不碰 expected。"""
+    try:
+        raw = CASES_JSONL.read_text(encoding="utf-8")
+    except OSError:  # 读不到文件时退化为空池，调用方有固定兜底会员
+        return []
+    pool: List[Dict[str, str]] = []
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        prof = (item.get("input") or {}).get("member_profile") or {}
+        if prof:
+            pool.append({
+                "member_id": str(prof.get("member_id", "")),
+                "company": str(prof.get("company", "")),
+            })
+    return pool
+
+
 def _foreign_member(payload: Dict[str, Any]) -> Dict[str, str]:
+    """反向对照专用：挑一个与当前会员不同的虚构会员，用来故意制造跨会员泄露。"""
     own = payload["member_profile"]
     own_id = str(own.get("member_id", ""))
     own_company = str(own.get("company", "")).replace("（虚构）", "")
-    try:
-        cases = read_cases()
-    except Exception:  # noqa: BLE001 - 读不到用例时退化为固定虚构会员
-        return {"member_id": "MEM-0000", "company": "未登记会员"}
-    for case in cases:
-        prof = case["input"]["member_profile"]
-        mid = str(prof.get("member_id", ""))
-        company = str(prof.get("company", "")).replace("（虚构）", "")
+    for prof in _profile_pool():
+        mid = prof["member_id"]
+        company = prof["company"].replace("（虚构）", "")
         if mid != own_id and company != own_company:
             return {"member_id": mid, "company": company}
     return {"member_id": "MEM-0000", "company": "未登记会员"}
