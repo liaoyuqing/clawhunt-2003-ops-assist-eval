@@ -10,9 +10,9 @@
     "scan files=46 (scanner itself skipped: tools/net_scan.py)",
     "authored_urls=1 (distinct 1)",
     "URL  http://json-schema.org/draft-07/schema#  evals/suites/ops_assist.inquiry/schema/case.schema.json",
-    "recorded_log_urls=2 (distinct 2)",
+    "recorded_log_urls=3 (distinct 2)",
     "LOG  http://json-schema.org/draft-07/schema#  docs/checks/net-scan.json",
-    "LOG  https://docs.pytest.org/en/stable/how-to/capture-warnings.html  docs/checks/tests-pytest.json",
+    "LOG  https://docs.pytest.org/en/stable/how-to/capture-warnings.html  docs/checks/net-scan.json",
     "url_not_in_allowlist=0",
     "base64_calls=0",
     "network_calls=0",
@@ -21,5 +21,5 @@
     "RESULT: OK"
   ],
   "stderr_tail": [],
-  "ran_at": "2026-12-01T11:13:13"
+  "ran_at": "2026-12-01T13:16:12"
 }

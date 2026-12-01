@@ -1,11 +1,15 @@
 """net-scan 的回归测试：三套断言必须能红能绿。"""
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+# 子进程编码必须钉死：Windows 默认 cp936 会让含中文的 stdout 在父进程按 utf-8 解码时炸掉。
+CHILD_ENV = {**os.environ, "PYTHONIOENCODING": "utf-8"}
 
 # 探针串在运行时拼出来，避免本文件自己带着字面量把扫描器顶红。
 PROBE_URL = "https://" + "collect.example" + ".net/upload"
@@ -16,7 +20,8 @@ SCHEMA_URL = "http://" + "json-schema.org/draft-07/schema#"
 
 def _scan():
     return subprocess.run([sys.executable, "-m", "tools.net_scan"], cwd=REPO_ROOT,
-                          capture_output=True, text=True, encoding="utf-8")
+                          capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", env=CHILD_ENV)
 
 
 def test_net_scan_passes_on_delivered_tree():
@@ -56,7 +61,8 @@ def test_net_scan_reddens_on_injected_url_and_then_recovers():
 def test_stats_prints_three_counting_schemes():
     """statistics 必须同时打出 core / 全表 / 桶三套计数，且各自闭合。"""
     proc = subprocess.run([sys.executable, "-m", "tools.stats", "--write", ""], cwd=REPO_ROOT,
-                          capture_output=True, text=True, encoding="utf-8")
+                          capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", env=CHILD_ENV)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "count_core_by_category" in proc.stdout and "sum=32" in proc.stdout
     assert "count_all_by_category" in proc.stdout and "sum=45" in proc.stdout
